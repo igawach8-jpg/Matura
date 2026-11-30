@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Matura 2027 – matematyka</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fbfcff; --grid:#e4eaf6; --ink:#1d3fb8; --ink-soft:#e8edfc; --text:#1a1f33; --muted:#5b6380;
+  --red:#cf2f3b; --red-soft:#fde9ea; --amber:#a86f00; --amber-soft:#fdf2dc; --green:#1c7f53; --green-soft:#e2f4ea;
+  --card:#ffffff; --line:#d6ddec; --shadow:0 1px 0 #d6ddec;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#11141c; --grid:#1b2130; --ink:#8aa4ff; --ink-soft:#1c2440; --text:#e7eaf4; --muted:#9aa3bd;
+    --red:#ff7a83; --red-soft:#3a1c21; --amber:#f0b84a; --amber-soft:#35290f; --green:#5fd39b; --green-soft:#16301f;
+    --card:#171b26; --line:#2a3142; --shadow:0 1px 0 #2a3142; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#11141c; --grid:#1b2130; --ink:#8aa4ff; --ink-soft:#1c2440; --text:#e7eaf4; --muted:#9aa3bd;
+  --red:#ff7a83; --red-soft:#3a1c21; --amber:#f0b84a; --amber-soft:#35290f; --green:#5fd39b; --green-soft:#16301f;
+  --card:#171b26; --line:#2a3142; --shadow:0 1px 0 #2a3142; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0; min-height:100%; color:var(--text); background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:22px 22px;
+  font:17px/1.55 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+h1,h2,h3{font-family:"Bricolage Grotesque","Atkinson Hyperlegible",system-ui,sans-serif;line-height:1.15;margin:0}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 60px}
+header.top{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:flex-end;justify-content:space-between;padding:8px 0 18px}
+header.top h1{font-size:clamp(28px,5vw,42px);font-weight:800;letter-spacing:-.02em}
+header.top p{margin:4px 0 0;color:var(--muted)}
+.count{display:flex;gap:10px}
+.count div{background:var(--card);border:1.5px solid var(--ink);border-radius:6px;padding:6px 12px;text-align:center;min-width:96px}
+.count b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:30px;line-height:1;color:var(--ink)}
+.count span{font-size:13px;color:var(--muted)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);display:flex;gap:4px;overflow-x:auto;border-bottom:2px solid var(--ink);margin-bottom:22px}
+nav a{padding:10px 14px;color:var(--muted);text-decoration:none;font-weight:700;white-space:nowrap;border-radius:6px 6px 0 0}
+nav a[aria-current="page"]{background:var(--ink);color:var(--paper)}
+nav a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+section.view{display:none}
+section.view.on{display:block}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px;margin-bottom:18px}
+.panel h2{font-size:22px;margin-bottom:10px}
+.panel h3{font-size:17px;margin:14px 0 6px}
+.muted{color:var(--muted)}
+.en{display:block;font-size:13.5px;color:var(--muted);font-style:italic;font-weight:400}
+.goal input{width:58px}
+.titem{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:12px 0;border-top:1px dashed var(--line)}
+.titem:first-of-type{border-top:0}
+.titem .ck{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:800;color:var(--paper)}
+.titem.ok .ck{background:var(--green);border-color:var(--green)}
+.titem .cnt{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:20px;color:var(--ink);white-space:nowrap}
+.titem .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.titem .acts button{padding:6px 10px;font-size:15px}
+.pbar{height:14px;background:var(--grid);border-radius:7px;overflow:hidden;margin:8px 0 4px}
+.pbar i{display:block;height:100%;background:var(--green);border-radius:7px}
+.small{font-size:14px}
+.grid2{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+.todo{list-style:none;padding:0;margin:0}
+.todo li{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:12px 0;border-top:1px dashed var(--line)}
+.todo li:first-child{border-top:0}
+.todo .n{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:22px;color:var(--red);width:28px}
+.todo b{display:block}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 8px;border-radius:999px;margin-right:4px;vertical-align:1px}
+.t-zawsze{background:var(--ink-soft);color:var(--ink)}
+.t-czesto{background:var(--amber-soft);color:var(--amber)}
+.t-czasem{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.st-braki{background:var(--red-soft);color:var(--red)}
+.st-utrwal{background:var(--amber-soft);color:var(--amber)}
+.st-ok{background:var(--green-soft);color:var(--green)}
+.st-brak{background:transparent;color:var(--muted);border:1px dashed var(--line)}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:620px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:13.5px;color:var(--muted);font-weight:700}
+.bar{height:10px;background:var(--grid);border-radius:5px;overflow:hidden;min-width:90px}
+.bar i{display:block;height:100%;border-radius:5px}
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--ink);padding:7px 14px;font:inherit;font-weight:700;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+button.btn{font:inherit;font-weight:700;border-radius:6px;padding:10px 16px;cursor:pointer;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper)}
+button.btn.ghost{background:transparent;color:var(--ink)}
+button.btn.danger{background:transparent;color:var(--red);border-color:var(--red)}
+button.btn:disabled{opacity:.5;cursor:not-allowed}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted);font-weight:700}
+select,input{font:inherit;color:var(--text);background:var(--card);border:1.5px solid var(--line);border-radius:6px;padding:7px 9px}
+input.num{width:64px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.trows{display:grid;gap:8px;margin:6px 0 12px}
+.trow{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.trow.done{border-color:var(--ink)}
+.trow b{font-family:"Bricolage Grotesque",sans-serif;color:var(--ink)}
+.trow select{width:100%;min-width:0}
+.trow .pts{display:flex;align-items:center;gap:6px;white-space:nowrap}
+@media (max-width:560px){.trow{grid-template-columns:44px 1fr}.trow .pts{grid-column:2}}
+.hintbtn{margin-top:12px}
+.note{border-left:4px solid var(--ink);padding:8px 12px;background:var(--ink-soft);border-radius:0 6px 6px 0;margin:10px 0}
+.warn{border-left-color:var(--red);background:var(--red-soft)}
+.q{font-size:20px;margin:6px 0 14px}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;font:inherit;padding:12px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}
+.opts button.good{border-color:var(--green);background:var(--green-soft)}
+.opts button.bad{border-color:var(--red);background:var(--red-soft)}
+.opts button:disabled{cursor:default}
+.expl{margin-top:12px}
+.big{font-family:"Bricolage Grotesque",sans-serif;font-size:40px;font-weight:800;color:var(--ink);line-height:1}
+.stats{display:flex;flex-wrap:wrap;gap:24px;margin:6px 0 4px}
+.stats div span{display:block;font-size:13.5px;color:var(--muted)}
+svg.chart{width:100%;height:auto;display:block}
+.hist li{padding:10px 0;border-top:1px dashed var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hist{list-style:none;padding:0;margin:0}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--text);color:var(--paper);padding:10px 16px;border-radius:8px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="err" class="note warn" hidden></div>
+  <header class="top">
+    <div>
+      <h1>Matura z matematyki 2027</h1>
+      <p>Arkusze, trening i mapa braków w jednym miejscu.</p>
+    </div>
+    <div class="count" aria-label="Odliczanie do egzaminów">
+      <div><b id="dP">–</b><span>dni do podstawy<br>5 maja</span></div>
+      <div><b id="dR">–</b><span>dni do rozszerzenia<br>11 maja</span></div>
+    </div>
+  </header>
+
+  <nav aria-label="Sekcje">
+    <a href="#pulpit">Pulpit</a>
+    <a href="#dzialy">Działy</a>
+    <a href="#arkusz">Arkusze</a>
+    <a href="#trening">Trening</a>
+    <a href="#historia">Historia</a>
+  </nav>
+
+  <!-- PULPIT -->
+  <section class="view" id="v-pulpit">
+    <div class="note" id="phase" hidden></div>
+    <div class="panel" id="today" style="border:2px solid var(--ink)"></div>
+    <div class="grid2">
+      <div class="panel">
+        <h2>Twoje najsłabsze działy</h2>
+        <p class="muted small">Tych działów nie robisz wszystkich naraz. Codzienne zadania są w ramce „Plan na dziś” powyżej. Ta lista służy do piątkowej powtórki, a od 16 marca to z niej wybierasz działy. Kolejność zależy od tego, jak często dział jest na maturze i jak idzie Ci w arkuszach i treningu.</p>
+        <ol class="todo" id="todo"></ol>
+      </div>
+      <div>
+        <div class="panel">
+          <h2>Wyniki z arkuszy</h2>
+          <div class="stats" id="sheetStats"></div>
+          <div id="chart"></div>
+        </div>
+        <div class="panel">
+          <h2>Mocne strony</h2>
+          <div id="strong" class="small"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DZIAŁY -->
+  <section class="view" id="v-dzialy">
+    <div class="panel">
+      <div class="row" style="justify-content:space-between">
+        <h2>Mapa działów</h2>
+        <div class="seg" role="group" aria-label="Poziom">
+          <button data-lvl="P" aria-pressed="true">Podstawa</button>
+          <button data-lvl="R" aria-pressed="false">Rozszerzenie</button>
+        </div>
+      </div>
+      <p class="muted small" style="margin-top:10px">
+        <span class="tag t-zawsze">zawsze</span> pojawia się praktycznie w każdym arkuszu,
+        <span class="tag t-czesto">często</span> w większości,
+        <span class="tag t-czasem">czasem</span> co jakiś czas. To orientacyjna ocena na podstawie arkuszy formuły 2023.
+        Na rozszerzeniu znacznik <span class="tag st-ok">na 30%</span> oznacza działy z dość schematycznymi zadaniami, które najszybciej dają punkty. Kolumna „W Twoich arkuszach” liczy, w ilu wpisanych przez Ciebie arkuszach dział naprawdę wystąpił.
+      </p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Dział</th><th>Na maturze</th><th>W Twoich arkuszach</th><th>Opanowanie</th><th>Trend</th><th>Stan</th></tr></thead>
+          <tbody id="topicRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARKUSZ -->
+  <section class="view" id="v-arkusz">
+    <div class="panel">
+      <h2>Arkusze CKE</h2>
+      <p class="small">Są tu arkusze CKE formuły 2023 (z lat 2023–2026), czyli zgodne z obecną maturą. Zadania spoza wymagań na 2027 są oznaczone i nie liczą się do wyniku. Wybierz arkusz i otwórz go jako PDF. Rozwiąż go na kartce, na czas i z kartą wzorów. Potem zaznacz tu swoje odpowiedzi: zamknięte sprawdzą się same, a za otwarte wpisz punkty według zasad oceniania CKE.</p>
+      <label class="f" style="max-width:420px">Arkusz
+        <select id="shSel"></select>
+      </label>
+      <div id="shBox" style="margin-top:14px"></div>
+    </div>
+    <div class="panel" id="manualPanel" hidden>
+      <h2>Inny arkusz (wpisywanie ręczne)</h2>
+      <p class="small">Rozwiąż arkusz CKE z kartą wzorów i na czas (180 minut), sprawdź go z zasadami oceniania i wpisz punkty za każde zadanie. Arkusze i klucze znajdziesz na <a href="https://cke.gov.pl/" target="_blank" rel="noopener">cke.gov.pl</a> w zakładce egzaminu maturalnego. Starsze arkusze (formuła 2015, lata 2015–2022) też są dobre do ćwiczeń.</p>
+      <div class="row" style="margin:14px 0">
+        <label class="f">Poziom
+          <select id="aLvl"><option value="P">Podstawowy</option><option value="R">Rozszerzony</option></select>
+        </label>
+        <label class="f">Rok
+          <select id="aYear"></select>
+        </label>
+        <label class="f">Sesja
+          <select id="aSes"><option>maj</option><option>czerwiec</option><option>sierpień</option><option>próbna</option><option>inny</option></select>
+        </label>
+        <label class="f">Liczba zadań
+          <input id="aN" type="number" min="1" max="45" value="30" class="num">
+        </label>
+        <button class="btn ghost" id="aGen" type="button">Utwórz listę zadań</button>
+      </div>
+      <div id="aRows" class="trows"></div>
+      <p class="muted small">Dział rozpoznasz po treści zadania. Puste wiersze (bez działu) nie zostaną zapisane.</p>
+      <div class="row"><span id="aSum" class="muted"></span><button class="btn" id="aSave">Zapisz arkusz</button></div>
+    </div>
+  </section>
+
+  <!-- TRENING -->
+  <section class="view" id="v-trening">
+    <div class="panel" id="trSetup">
+      <h2>Trening</h2>
+      <p class="small">Krótkie zadania zamknięte w stylu maturalnym. Wynik trafia do mapy działów (z mniejszą wagą niż pełny arkusz).</p>
+      <p class="small muted">Notacja w zadaniach jest polska: przedział domknięty ⟨a, b⟩ to po angielsku [a, b], a przecinek dziesiętny 0,5 to 0.5.</p>
+      <div class="row" style="margin-top:12px">
+        <label class="f">Poziom
+          <select id="tLvl"><option value="P">Podstawowy</option><option value="R">Rozszerzony</option></select>
+        </label>
+        <label class="f">Zakres
+          <select id="tTopic"></select>
+        </label>
+        <label class="f">Język zadań
+          <select id="tLang"><option value="both">Polski + English</option><option value="pl">Polski</option><option value="en">English</option></select>
+        </label>
+        <button class="btn" id="tStart">Zacznij</button>
+      </div>
+    </div>
+    <div class="panel" id="trRun" hidden>
+      <p class="muted small" id="tMeta"></p>
+      <div class="q" id="tQ"></div>
+      <div class="opts" id="tOpts"></div>
+      <button class="btn ghost small hintbtn" id="tHint" type="button">Podpowiedź na logikę</button>
+      <div class="expl" id="tExpl"></div>
+      <div class="row" style="margin-top:14px"><button class="btn" id="tNext" hidden>Dalej</button></div>
+    </div>
+    <div class="panel" id="trDone" hidden></div>
+  </section>
+
+  <!-- HISTORIA -->
+  <section class="view" id="v-historia">
+    <div class="panel">
+      <h2>Historia</h2>
+      <p class="muted small" id="saveInfo"></p>
+      <div class="row" style="margin:6px 0 14px"><button class="btn ghost" id="bkSave" type="button">Pobierz kopię zapasową</button><button class="btn ghost" id="bkLoadBtn" type="button">Wczytaj kopię</button><input type="file" id="bkLoad" accept=".json,application/json" hidden></div>
+      <p class="muted small">Raz w tygodniu pobierz kopię zapasową i zachowaj ją w Plikach. Gdyby wyniki zniknęły z Safari, wczytasz je z kopii.</p>
+      <ul class="hist" id="hist"></ul>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+window.addEventListener("error",function(e){var el=document.getElementById("err");if(el){el.hidden=false;el.textContent="Coś poszło nie tak: "+(e.message||"nieznany błąd")+". Zrób zrzut ekranu i wyślij go w czacie."}});
+/* ---------- DZIAŁY ---------- */
+const TOPICS = {
+  P:[
+    {id:"P1", n:"Liczby, procenty, potęgi, pierwiastki", en:"Numbers, percentages, powers and roots", terms:"percentage, percentage point, power (exponent), square root, rounding", f:3, tip:"Działania na potęgach i pierwiastkach, procenty składane, przybliżenia."},
+    {id:"P2", n:"Logarytmy", en:"Logarithms", terms:"logarithm, base, argument", f:3, tip:"Definicja logarytmu i trzy wzory: suma, różnica, potęga."},
+    {id:"P3", n:"Wyrażenia algebraiczne, wzory skróconego mnożenia", en:"Algebraic expressions and special products", terms:"expand, factorise, difference of squares, perfect square", f:3, tip:"(a±b)², a²−b², wyłączanie przed nawias."},
+    {id:"P4", n:"Równania i nierówności (liniowe, kwadratowe)", en:"Linear and quadratic equations and inequalities", terms:"discriminant (Δ), root, solution set, interval", f:3, tip:"Delta, rysunek paraboli przy nierówności, zapis zbioru rozwiązań."},
+    {id:"P5", n:"Układy równań", en:"Systems of equations", terms:"system of equations, substitution, elimination", f:2, tip:"Metoda podstawiania i przeciwnych współczynników."},
+    {id:"P6", n:"Funkcje: własności, wykresy, przesunięcia", en:"Functions: properties, graphs, transformations", terms:"domain, range, increasing, decreasing, translation", f:3, tip:"Dziedzina, zbiór wartości, monotoniczność z wykresu, przesunięcie o wektor."},
+    {id:"P7", n:"Funkcja liniowa", en:"Linear functions", terms:"slope (gradient), y-intercept, zero (x-intercept)", f:3, tip:"Współczynnik kierunkowy, miejsce zerowe, prosta przez dwa punkty."},
+    {id:"P8", n:"Funkcja kwadratowa i optymalizacja", en:"Quadratic functions and optimisation", terms:"vertex form, vertex, axis of symmetry, maximum/minimum value", f:3, tip:"Postać kanoniczna, wierzchołek, wartość największa/najmniejsza."},
+    {id:"P9", n:"Ciągi arytmetyczne i geometryczne", en:"Arithmetic and geometric sequences", terms:"common difference (d), common ratio (r), n-th term, sum of the first n terms", f:3, tip:"Wzór na n-ty wyraz i na sumę, warunek na trzy kolejne wyrazy."},
+    {id:"P10", n:"Trygonometria", en:"Trigonometry", terms:"sine, cosine, tangent, acute angle, Pythagorean identity", f:3, tip:"Definicje w trójkącie prostokątnym, sin²+cos²=1, tablice wartości."},
+    {id:"P11", n:"Planimetria", en:"Plane geometry", terms:"area, inscribed angle, central angle, similar triangles, scale factor", f:3, tip:"Pola figur, kąty w okręgu, twierdzenie Pitagorasa, podobieństwo."},
+    {id:"P12", n:"Geometria analityczna", en:"Coordinate geometry", terms:"midpoint, distance, parallel/perpendicular lines, centre, radius", f:3, tip:"Środek i długość odcinka, proste równoległe i prostopadłe, okrąg."},
+    {id:"P13", n:"Stereometria", en:"Solid geometry", terms:"prism, pyramid, cylinder, cone, sphere, volume, surface area", f:3, tip:"Objętość i pole graniastosłupa, ostrosłupa, walca, stożka, kuli."},
+    {id:"P14", n:"Kombinatoryka i prawdopodobieństwo", en:"Combinatorics and probability", terms:"outcome, event, sample space, counting principle", f:3, tip:"Reguła mnożenia, model klasyczny, tabelka dla dwóch rzutów kostką."},
+    {id:"P15", n:"Statystyka", en:"Statistics", terms:"mean, median, mode, weighted mean", f:3, tip:"Średnia, mediana, dominanta, średnia ważona."},
+    {id:"P16", n:"Dowody", en:"Proofs", terms:"prove, show that, even/odd number, consecutive integers", f:2, tip:"Zapis liczby parzystej, kolejnych liczb, przekształcanie do postaci z czynnikiem."},
+    {id:"P17", n:"Wielomiany, funkcja wykładnicza, wymierna", en:"Polynomials, exponential and rational functions", terms:"polynomial, factorise, exponential function", f:1, tip:"Rozkład na czynniki, równania wielomianowe, wykres 2^x."}
+  ],
+  R:[
+    {id:"R1", n:"Wartość bezwzględna", en:"Absolute value", terms:"absolute value, distance, cases", f:2, easy:true, tip:"Równania i nierówności z wartością bezwzględną, rozpisywanie przypadków, interpretacja jako odległość."},
+    {id:"R2", n:"Wielomiany", en:"Polynomials", terms:"remainder theorem, factor theorem, polynomial division, factorising", f:3, easy:true, tip:"Twierdzenie Bézouta, dzielenie wielomianów, rozkład na czynniki. Twierdzenia o pierwiastkach wymiernych od 2025 nie ma w wymaganiach."},
+    {id:"R3", n:"Funkcja kwadratowa z parametrem", en:"Quadratics with a parameter", terms:"parameter, discriminant, Vieta’s formulas", f:3, tip:"Warunki na Δ, wzory Viète’a, zapisanie wszystkich warunków naraz."},
+    {id:"R4", n:"Ciągi i granice", en:"Sequences and limits", terms:"limit, convergent, geometric series, sum to infinity", f:2, easy:true, tip:"Granica ilorazu wielomianów, szereg geometryczny, monotoniczność ciągu."},
+    {id:"R5", n:"Trygonometria (równania, wzory)", en:"Trigonometry: equations and identities", terms:"double-angle formulas, unit circle, trigonometric equation", f:3, easy:true, tip:"Wzory na sin 2x i cos 2x, równania w przedziale, koło trygonometryczne."},
+    {id:"R6", n:"Pochodna i styczna", en:"Derivatives and tangent lines", terms:"derivative, tangent line, increasing/decreasing, stationary point", f:3, easy:true, tip:"Wzory na pochodne, monotoniczność, równanie stycznej."},
+    {id:"R7", n:"Optymalizacja", en:"Optimisation", terms:"maximise, minimise, constraint, domain, critical point", f:3, easy:true, tip:"Ułożenie funkcji jednej zmiennej, dziedzina, pochodna. Za samo ułożenie funkcji i dziedzinę są już punkty."},
+    {id:"R8", n:"Planimetria", en:"Plane geometry", terms:"law of sines, law of cosines, cyclic quadrilateral, tangential quadrilateral", f:3, tip:"Twierdzenie sinusów i cosinusów, czworokąt wpisany i opisany."},
+    {id:"R9", n:"Geometria analityczna", en:"Coordinate geometry", terms:"distance from a point to a line, tangent circles, intersection", f:3, easy:true, tip:"Odległość punktu od prostej, wzajemne położenie okręgów, układ prosta–okrąg."},
+    {id:"R10", n:"Stereometria", en:"Solid geometry", terms:"cross-section, angle between a line and a plane, slant height", f:3, tip:"Kąty w bryłach, przekroje, wysokość ściany bocznej."},
+    {id:"R11", n:"Kombinatoryka i prawdopodobieństwo", en:"Combinatorics and probability", terms:"combination, permutation, conditional probability, Bernoulli trials", f:3, easy:true, tip:"Kombinacje, prawdopodobieństwo warunkowe, schemat Bernoulliego."},
+    {id:"R12", n:"Dowody", en:"Proofs", terms:"proof, divisible by, consecutive integers", f:2, tip:"Dowody algebraiczne i geometryczne, porządny zapis każdego kroku."},
+    {id:"R13", n:"Logarytmy i funkcja wykładnicza", en:"Logarithms and exponential functions", terms:"exponential equation, logarithmic equation, domain", f:1, tip:"Równania wykładnicze i logarytmiczne, dziedzina logarytmu."}
+  ]
+};
+const FREQ = {3:["zawsze","t-zawsze"],2:["często","t-czesto"],1:["czasem","t-czasem"]};
+const ALLT = {}; TOPICS.P.concat(TOPICS.R).forEach(t=>ALLT[t.id]=t);
+
+/* ---------- BANK ZADAŃ (oryginalne, w stylu maturalnym) ---------- */
+// [temat, treść, [poprawna, błędna, błędna, błędna], wyjaśnienie]
+const BANK = [
+["P1","Cena kurtki wzrosła o 20%, a potem zmalała o 20%. W porównaniu z ceną początkową cena końcowa jest:",["niższa o 4%","taka sama","wyższa o 4%","niższa o 2%"],"1,2 · 0,8 = 0,96, czyli 96% ceny początkowej."],
+["P1","Liczba (2⁵ · 4³) : 8² jest równa:",["2⁵","2⁴","2⁶","2¹¹"],"4³ = 2⁶ i 8² = 2⁶, więc 2⁵ · 2⁶ : 2⁶ = 2⁵."],
+["P1","Liczba √50 − √18 jest równa:",["2√2","√32","4","8"],"√50 = 5√2, √18 = 3√2, różnica to 2√2. Pierwiastków nie można odejmować „pod kreską”."],
+["P2","Liczba log₃54 − log₃2 jest równa:",["3","27","log₃52","2"],"Różnica logarytmów to logarytm ilorazu: log₃(54:2) = log₃27 = 3."],
+["P2","Liczba log₂8 + log₅(1/25) jest równa:",["1","5","−1","0"],"log₂8 = 3, log₅(1/25) = −2, suma 1."],
+["P3","Wyrażenie (2x − 3)² jest równe:",["4x² − 12x + 9","4x² − 9","4x² − 6x + 9","4x² + 12x + 9"],"(a − b)² = a² − 2ab + b², tu 2ab = 2·2x·3 = 12x."],
+["P3","Wyrażenie 9x² − 16 jest równe:",["(3x − 4)(3x + 4)","(3x − 4)²","(9x − 4)(9x + 4)","(3x − 8)(3x + 8)"],"Różnica kwadratów: a² − b² = (a − b)(a + b), gdzie a = 3x, b = 4."],
+["P4","Zbiorem rozwiązań nierówności x² − 4x − 5 < 0 jest:",["(−1, 5)","(−∞, −1) ∪ (5, ∞)","(−5, 1)","⟨−1, 5⟩"],"Pierwiastki to −1 i 5, ramiona paraboli w górę, więc wartości ujemne są między pierwiastkami. Nierówność ostra, więc przedział otwarty."],
+["P4","Rozwiązaniem równania 3(x − 2) = 2x + 1 jest:",["7","5","−7","1"],"3x − 6 = 2x + 1, stąd x = 7."],
+["P4","Równanie (x − 3)(x² − 4) = 0 ma:",["dokładnie trzy rozwiązania","dokładnie dwa rozwiązania","jedno rozwiązanie","cztery rozwiązania"],"x = 3 albo x² = 4, czyli x = 2 lub x = −2."],
+["P5","Rozwiązaniem układu x + y = 5 i x − y = 1 jest para:",["x = 3, y = 2","x = 2, y = 3","x = 4, y = 1","x = 5, y = 0"],"Po dodaniu równań 2x = 6, więc x = 3 i y = 2."],
+["P5","Układ 2x − y = 3 i 4x − 2y = 6:",["ma nieskończenie wiele rozwiązań","nie ma rozwiązań","ma jedno rozwiązanie","ma dokładnie dwa rozwiązania"],"Drugie równanie to pierwsze pomnożone przez 2, więc to ta sama prosta."],
+["P6","Wykres f(x) = x² przesunięto o 3 jednostki w prawo i o 2 w górę. Otrzymano wykres funkcji:",["y = (x − 3)² + 2","y = (x + 3)² + 2","y = (x − 3)² − 2","y = (x + 2)² − 3"],"Przesunięcie w prawo o 3 to x → x − 3, w górę o 2 to +2."],
+["P6","Dziedziną funkcji f(x) = 1/(x − 4) jest:",["ℝ \\ {4}","ℝ \\ {−4}","(4, ∞)","ℝ"],"Mianownik nie może być zerem: x − 4 ≠ 0."],
+["P7","Prosta przechodząca przez punkty A = (0, 2) i B = (3, 8) ma równanie:",["y = 2x + 2","y = 3x + 2","y = ½x + 2","y = 2x + 8"],"a = (8 − 2)/(3 − 0) = 2, a punkt (0, 2) daje b = 2."],
+["P7","Funkcja f(x) = (m − 2)x + 5 jest malejąca, gdy:",["m < 2","m > 2","m = 2","m > 5"],"Funkcja liniowa maleje, gdy współczynnik kierunkowy jest ujemny: m − 2 < 0."],
+["P7","Miejscem zerowym funkcji f(x) = −3x + 12 jest:",["4","−4","12","3"],"−3x + 12 = 0, więc x = 4."],
+["P8","Wierzchołek paraboli y = (x − 1)² − 4 ma współrzędne:",["(1, −4)","(−1, −4)","(1, 4)","(−1, 4)"],"Z postaci kanonicznej y = (x − p)² + q odczytujesz W = (p, q)."],
+["P8","Największa wartość funkcji f(x) = −2x² + 8x − 3 jest równa:",["5","2","−3","13"],"p = −b/(2a) = 2, a f(2) = −8 + 16 − 3 = 5."],
+["P8","Suma dwóch liczb dodatnich jest równa 10. Największy możliwy iloczyn tych liczb to:",["25","24","20","50"],"Iloczyn x(10 − x) to parabola z ramionami w dół, wierzchołek w x = 5."],
+["P9","W ciągu arytmetycznym a₁ = 3 i r = 4. Wyraz a₁₀ jest równy:",["39","43","40","35"],"aₙ = a₁ + (n − 1)r = 3 + 9·4 = 39."],
+["P9","Ciąg (2, 6, x) jest geometryczny. Zatem x jest równe:",["18","10","12","24"],"Iloraz q = 3, więc x = 6 · 3 = 18."],
+["P9","Suma 10 początkowych wyrazów ciągu arytmetycznego, w którym a₁ = 1 i r = 2, jest równa:",["100","110","90","19"],"a₁₀ = 19, S₁₀ = (1 + 19)/2 · 10 = 100."],
+["P10","Kąt α jest ostry i sin α = 3/5. Wtedy cos α jest równy:",["4/5","3/4","2/5","5/3"],"cos²α = 1 − 9/25 = 16/25, a kąt ostry ma cosinus dodatni."],
+["P10","Przyprostokątne trójkąta prostokątnego mają długości 5 i 12. Tangens kąta leżącego naprzeciw krótszej przyprostokątnej to:",["5/12","12/5","5/13","12/13"],"tg = przyprostokątna naprzeciw / przyprostokątna przy kącie."],
+["P10","Wartość wyrażenia sin²37° + cos²37° jest równa:",["1","0","2","½"],"Jedynka trygonometryczna działa dla każdego kąta."],
+["P11","Pole trójkąta równobocznego o boku 6 jest równe:",["9√3","18√3","36","3√3"],"P = a²√3/4 = 36√3/4 = 9√3."],
+["P11","Kąt środkowy ma miarę 110°. Kąt wpisany oparty na tym samym łuku ma miarę:",["55°","110°","220°","70°"],"Kąt wpisany jest dwa razy mniejszy od środkowego opartego na tym samym łuku."],
+["P11","Dwa trójkąty są podobne w skali 3. Pole większego jest większe:",["9 razy","3 razy","6 razy","27 razy"],"Pola figur podobnych mają się jak kwadrat skali."],
+["P12","Środkiem odcinka o końcach A = (−2, 5) i B = (4, 1) jest punkt:",["(1, 3)","(2, 6)","(3, −2)","(−3, 2)"],"Średnie współrzędnych: ((−2 + 4)/2, (5 + 1)/2)."],
+["P12","Odcinek o końcach (1, 2) i (4, 6) ma długość:",["5","7","√7","25"],"√(3² + 4²) = √25 = 5."],
+["P12","Prosta prostopadła do prostej y = 2x − 1 ma współczynnik kierunkowy:",["−½","2","−2","½"],"Iloczyn współczynników prostych prostopadłych jest równy −1."],
+["P12","Okrąg (x − 2)² + (y + 3)² = 16 ma środek S i promień r:",["S = (2, −3), r = 4","S = (−2, 3), r = 4","S = (2, −3), r = 16","S = (2, 3), r = 4"],"Ze wzoru (x − a)² + (y − b)² = r² odczytujesz S = (a, b). Uważaj na znaki."],
+["P13","Przekątna ściany sześcianu ma długość 4√2. Objętość sześcianu jest równa:",["64","16","32","128"],"Przekątna kwadratu to a√2, więc a = 4 i V = 4³."],
+["P13","Stożek ma promień podstawy 3 i wysokość 4. Jego tworząca ma długość:",["5","7","√7","25"],"Z twierdzenia Pitagorasa: √(3² + 4²) = 5."],
+["P13","Walec ma promień podstawy 2 i wysokość 5. Jego objętość jest równa:",["20π","10π","40π","20"],"V = πr²h = π · 4 · 5."],
+["P14","Rzucamy dwa razy symetryczną kostką. Prawdopodobieństwo, że suma oczek wynosi 7, jest równe:",["1/6","7/36","1/12","1/36"],"Jest 6 par z sumą 7 spośród 36 wszystkich wyników."],
+["P14","Liczb dwucyfrowych o różnych cyfrach jest:",["81","90","72","100"],"Pierwsza cyfra: 9 możliwości (bez zera), druga: 9 (z zerem, bez pierwszej)."],
+["P14","Z 10 osób wybieramy przewodniczącego i zastępcę. Liczba możliwych wyborów to:",["90","45","100","20"],"Kolejność ma znaczenie (różne funkcje): 10 · 9."],
+["P15","Mediana zestawu danych 3, 7, 1, 9, 5, 8 jest równa:",["6","5,5","7","5"],"Po uporządkowaniu: 1, 3, 5, 7, 8, 9. Środkowe to 5 i 7, ich średnia to 6."],
+["P15","Średnia arytmetyczna liczb 4, x, 10, 6 jest równa 7. Wtedy x jest równe:",["8","7","6","9"],"Suma musi wynosić 4 · 7 = 28, więc x = 28 − 20."],
+["P16","Aby wykazać, że suma trzech kolejnych liczb całkowitych dzieli się przez 3, wystarczy zapisać:",["n + (n + 1) + (n + 2) = 3(n + 1)","że 3 jest liczbą pierwszą","przykład: 1 + 2 + 3 = 6","że kolejne liczby są różne"],"Przykład nie jest dowodem. Trzeba pokazać ogólny zapis z czynnikiem 3."],
+["P17","Zbiorem rozwiązań równania x³ − 9x = 0 jest:",["{−3, 0, 3}","{0, 9}","{3}","{−3, 3}"],"x(x² − 9) = x(x − 3)(x + 3). Nie dziel przez x, bo zgubisz rozwiązanie 0."],
+["P17","Funkcja f(x) = 2ˣ przyjmuje wartość 1/8 dla x równego:",["−3","3","1/3","−1/3"],"1/8 = 2⁻³."],
+
+["R1","Zbiorem rozwiązań nierówności |x − 3| ≤ 2 jest:",["⟨1, 5⟩","(1, 5)","⟨−5, −1⟩","(−∞, 1⟩ ∪ ⟨5, ∞)"],"Odległość x od 3 jest co najwyżej 2, więc 1 ≤ x ≤ 5."],
+["R1","Równanie |x + 1| = |x − 3| ma:",["jedno rozwiązanie","zero rozwiązań","dwa rozwiązania","nieskończenie wiele rozwiązań"],"Punkt równo odległy od −1 i 3 to tylko x = 1."],
+["R2","Reszta z dzielenia W(x) = x³ − 2x² + 4 przez (x − 2) jest równa:",["4","0","2","−4"],"Z twierdzenia o reszcie: W(2) = 8 − 8 + 4 = 4."],
+["R2","Wielomian x³ + ax² − 4x − 4 jest podzielny przez (x + 1). Wtedy:",["a = 1","a = −1","a = 4","a = 0"],"W(−1) = −1 + a + 4 − 4 = a − 1 = 0."],
+["R3","Równanie x² + 2x + m = 0 ma dwa różne pierwiastki dodatnie:",["dla żadnego m","dla m < 1","dla 0 < m < 1","dla m > 0"],"Suma pierwiastków to −2 (wzór Viète’a), więc oba nie mogą być dodatnie."],
+["R3","Równanie x² − 4x + m = 0 ma dwa różne rozwiązania rzeczywiste wtedy i tylko wtedy, gdy:",["m < 4","m > 4","m ≤ 4","m < −4"],"Δ = 16 − 4m > 0."],
+["R4","Granica ciągu aₙ = (3n² + 1)/(n² − 5n) jest równa:",["3","0","∞","−1/5"],"Dzielisz licznik i mianownik przez n²; zostaje 3/1."],
+["R4","Suma szeregu geometrycznego 6 + 3 + 3/2 + … jest równa:",["12","9","18","∞"],"S = a₁/(1 − q) = 6/(1 − ½) = 12."],
+["R5","Rozwiązania równania sin x = ½ w przedziale ⟨0, 2π⟩ to:",["π/6 i 5π/6","π/6 i 7π/6","π/3 i 2π/3","π/6 i 11π/6"],"Sinus jest dodatni w I i II ćwiartce: π/6 oraz π − π/6."],
+["R5","Jeżeli sin α = 1/3, to cos 2α jest równy:",["7/9","2/3","8/9","−7/9"],"cos 2α = 1 − 2sin²α = 1 − 2/9."],
+["R6","Pochodna funkcji f(x) = x³ − 6x² + 1 w punkcie x = 1 jest równa:",["−9","−5","−4","9"],"f′(x) = 3x² − 12x, więc f′(1) = 3 − 12."],
+["R6","Funkcja f(x) = x³ − 3x jest malejąca w przedziale:",["⟨−1, 1⟩","(−∞, −1⟩","⟨1, ∞)","⟨−√3, √3⟩"],"f′(x) = 3x² − 3 ≤ 0 dla −1 ≤ x ≤ 1."],
+["R6","Współczynnik kierunkowy stycznej do wykresu f(x) = x² w punkcie (3, 9) jest równy:",["6","9","3","2"],"Współczynnik stycznej to f′(3) = 2 · 3."],
+["R7","Funkcja f(x) = x³ − 12x na przedziale ⟨0, 3⟩ przyjmuje najmniejszą wartość dla x równego:",["2","0","3","−2"],"f′(x) = 3x² − 12 = 0 dla x = 2 w przedziale; f(2) = −16, f(0) = 0, f(3) = −9. Zawsze sprawdź też końce przedziału."],
+["R8","W czworokąt ABCD wpisany w okrąg kąt A ma 70°. Kąt C ma miarę:",["110°","70°","140°","20°"],"W czworokącie wpisanym w okrąg przeciwległe kąty sumują się do 180°."],
+["R8","Trójkąt ma boki 5, 6 i 7. Cosinus kąta leżącego naprzeciw boku 7 jest równy:",["1/5","−1/5","7/30","½"],"Z twierdzenia cosinusów: (25 + 36 − 49)/(2·5·6) = 12/60."],
+["R9","Odległość punktu P = (1, 2) od prostej 3x + 4y − 1 = 0 jest równa:",["2","10","5","1"],"|3·1 + 4·2 − 1| / √(9 + 16) = 10/5."],
+["R9","Okręgi o środkach (0, 0) i (6, 8) oraz promieniach 4 i 6 są:",["styczne zewnętrznie","rozłączne zewnętrznie","przecinające się","styczne wewnętrznie"],"Odległość środków to 10, czyli dokładnie suma promieni."],
+["R10","Ostrosłup prawidłowy czworokątny ma krawędź podstawy 6 i wysokość 4. Wysokość ściany bocznej jest równa:",["5","√52","7","√34"],"Trójkąt: wysokość ostrosłupa 4 i połowa krawędzi podstawy 3, więc √(16 + 9)."],
+["R10","Objętość kuli o promieniu 3 jest równa:",["36π","27π","12π","108π"],"V = 4/3 · π · 27."],
+["R11","P(A) = 0,5, P(B) = 0,4 i P(A ∩ B) = 0,2. Prawdopodobieństwo warunkowe P(A | B) jest równe:",["0,5","0,4","0,2","0,8"],"P(A | B) = P(A ∩ B)/P(B) = 0,2/0,4."],
+["R11","Pięć różnych książek można ustawić na półce na:",["120 sposobów","25 sposobów","60 sposobów","5 sposobów"],"Permutacje: 5! = 120."],
+["R11","Rzucamy 3 razy monetą. Prawdopodobieństwo uzyskania dokładnie 2 orłów jest równe:",["3/8","1/4","½","3/4"],"Schemat Bernoulliego: C(3,2) · (½)³ = 3/8."],
+["R12","Aby wykazać, że n³ − n dzieli się przez 6 dla każdej liczby całkowitej n, najlepiej zapisać n³ − n jako:",["(n − 1)n(n + 1)","n(n² − 6)","n³ − n = 6k bez uzasadnienia","sprawdzić dla n = 1, 2, 3"],"Iloczyn trzech kolejnych liczb całkowitych dzieli się przez 2 i przez 3, więc przez 6."],
+["R13","Rozwiązaniem równania 4ˣ = 8 jest:",["3/2","2","2/3","½"],"4ˣ = 2²ˣ i 8 = 2³, więc 2x = 3."],
+["R13","Rozwiązaniem równania log₂(x − 1) = 3 jest:",["9","7","8","4"],"x − 1 = 2³ = 8. Sprawdź dziedzinę: x > 1."]
+];
+const EN = [
+["A jacket’s price rose by 20% and then fell by 20%. Compared with the original price, the final price is:",["4% lower","the same","4% higher","2% lower"],"1.2 · 0.8 = 0.96, i.e. 96% of the original price."],
+["The number (2⁵ · 4³) : 8² equals:",null,"4³ = 2⁶ and 8² = 2⁶, so 2⁵ · 2⁶ : 2⁶ = 2⁵."],
+["The number √50 − √18 equals:",null,"√50 = 5√2 and √18 = 3√2, so the difference is 2√2. You cannot subtract under the root sign."],
+["log₃54 − log₃2 equals:",null,"A difference of logarithms is the logarithm of the quotient: log₃(54 : 2) = log₃27 = 3."],
+["log₂8 + log₅(1/25) equals:",null,"log₂8 = 3 and log₅(1/25) = −2, so the sum is 1."],
+["The expression (2x − 3)² equals:",null,"(a − b)² = a² − 2ab + b²; here 2ab = 2·2x·3 = 12x."],
+["The expression 9x² − 16 equals:",null,"Difference of squares: a² − b² = (a − b)(a + b), with a = 3x and b = 4."],
+["The solution set of the inequality x² − 4x − 5 < 0 is:",null,"The roots are −1 and 5 and the parabola opens upwards, so the negative values lie between the roots. The inequality is strict, so the interval is open."],
+["The solution of the equation 3(x − 2) = 2x + 1 is:",null,"3x − 6 = 2x + 1, so x = 7."],
+["The equation (x − 3)(x² − 4) = 0 has:",["exactly three solutions","exactly two solutions","one solution","four solutions"],"x = 3 or x² = 4, i.e. x = 2 or x = −2."],
+["The solution of the system x + y = 5 and x − y = 1 is:",null,"Adding the equations gives 2x = 6, so x = 3 and y = 2."],
+["The system 2x − y = 3 and 4x − 2y = 6:",["has infinitely many solutions","has no solutions","has exactly one solution","has exactly two solutions"],"The second equation is the first one multiplied by 2, so both describe the same line."],
+["The graph of f(x) = x² is shifted 3 units to the right and 2 units up. The result is the graph of:",null,"A shift right by 3 means x → x − 3; a shift up by 2 means adding 2."],
+["The domain of f(x) = 1/(x − 4) is:",null,"The denominator cannot be zero: x − 4 ≠ 0."],
+["The line through A = (0, 2) and B = (3, 8) has the equation:",null,"Slope = (8 − 2)/(3 − 0) = 2; the point (0, 2) gives the y-intercept 2."],
+["The function f(x) = (m − 2)x + 5 is decreasing when:",null,"A linear function decreases when its slope is negative: m − 2 < 0."],
+["The zero (x-intercept) of f(x) = −3x + 12 is:",null,"−3x + 12 = 0, so x = 4."],
+["The vertex of the parabola y = (x − 1)² − 4 is:",null,"From the vertex form y = (x − p)² + q you read the vertex (p, q)."],
+["The maximum value of f(x) = −2x² + 8x − 3 is:",null,"p = −b/(2a) = 2 and f(2) = −8 + 16 − 3 = 5."],
+["Two positive numbers add up to 10. The largest possible product of these numbers is:",null,"The product x(10 − x) is a downward parabola with its vertex at x = 5."],
+["In an arithmetic sequence a₁ = 3 and the common difference is 4. The term a₁₀ equals:",null,"aₙ = a₁ + (n − 1)d = 3 + 9·4 = 39."],
+["(2, 6, x) is a geometric sequence. Then x equals:",null,"The common ratio is 3, so x = 6 · 3 = 18."],
+["The sum of the first 10 terms of an arithmetic sequence with a₁ = 1 and common difference 2 is:",null,"a₁₀ = 19, so S₁₀ = (1 + 19)/2 · 10 = 100."],
+["Angle α is acute and sin α = 3/5. Then cos α equals:",null,"cos²α = 1 − 9/25 = 16/25, and an acute angle has a positive cosine."],
+["The legs of a right triangle are 5 and 12. The tangent of the angle opposite the shorter leg is:",null,"tan = opposite leg / adjacent leg."],
+["The value of sin²37° + cos²37° is:",null,"The Pythagorean identity holds for every angle."],
+["The area of an equilateral triangle with side 6 is:",null,"A = a²√3/4 = 36√3/4 = 9√3."],
+["A central angle measures 110°. The inscribed angle subtending the same arc measures:",null,"An inscribed angle is half of the central angle on the same arc."],
+["Two triangles are similar with a scale factor of 3. The area of the larger one is greater by a factor of:",["9","3","6","27"],"Areas of similar figures scale with the square of the scale factor."],
+["The midpoint of the segment with endpoints A = (−2, 5) and B = (4, 1) is:",null,"Average the coordinates: ((−2 + 4)/2, (5 + 1)/2)."],
+["The segment with endpoints (1, 2) and (4, 6) has length:",null,"√(3² + 4²) = √25 = 5."],
+["A line perpendicular to y = 2x − 1 has slope:",null,"The slopes of perpendicular lines multiply to −1."],
+["The circle (x − 2)² + (y + 3)² = 16 has centre S and radius r:",null,"From (x − a)² + (y − b)² = r² you read S = (a, b). Watch the signs."],
+["The face diagonal of a cube is 4√2. The volume of the cube is:",null,"A square’s diagonal is a√2, so a = 4 and V = 4³."],
+["A cone has base radius 3 and height 4. Its slant height is:",null,"Pythagoras: √(3² + 4²) = 5."],
+["A cylinder has base radius 2 and height 5. Its volume is:",null,"V = πr²h = π · 4 · 5."],
+["A fair die is rolled twice. The probability that the sum is 7 is:",null,"6 of the 36 outcomes give a sum of 7."],
+["How many two-digit numbers have two different digits?",null,"First digit: 9 options (no zero); second digit: 9 (zero allowed, but not the first digit)."],
+["From 10 people we choose a president and a deputy. The number of possible choices is:",null,"Order matters (different roles): 10 · 9."],
+["The median of the data 3, 7, 1, 9, 5, 8 is:",["6","5.5","7","5"],"Sorted: 1, 3, 5, 7, 8, 9. The middle values are 5 and 7, and their mean is 6."],
+["The mean of 4, x, 10 and 6 is 7. Then x equals:",null,"The sum must be 4 · 7 = 28, so x = 28 − 20."],
+["To prove that the sum of three consecutive integers is divisible by 3, it is enough to write:",["n + (n + 1) + (n + 2) = 3(n + 1)","that 3 is a prime number","an example: 1 + 2 + 3 = 6","that consecutive numbers are different"],"An example is not a proof. You need a general expression with a factor of 3."],
+["The solution set of x³ − 9x = 0 is:",null,"x(x² − 9) = x(x − 3)(x + 3). Do not divide by x, or you lose the solution 0."],
+["f(x) = 2ˣ takes the value 1/8 for x equal to:",null,"1/8 = 2⁻³."],
+["The solution set of |x − 3| ≤ 2 is:",null,"The distance from x to 3 is at most 2, so 1 ≤ x ≤ 5."],
+["The equation |x + 1| = |x − 3| has:",["one solution","no solutions","two solutions","infinitely many solutions"],"The only point equidistant from −1 and 3 is x = 1."],
+["The remainder when W(x) = x³ − 2x² + 4 is divided by (x − 2) is:",null,"By the remainder theorem: W(2) = 8 − 8 + 4 = 4."],
+["The polynomial x³ + ax² − 4x − 4 is divisible by (x + 1). Then:",null,"W(−1) = −1 + a + 4 − 4 = a − 1 = 0."],
+["The equation x² + 2x + m = 0 has two distinct positive roots:",["for no m","for m < 1","for 0 < m < 1","for m > 0"],"The sum of the roots is −2 (Vieta’s formulas), so they cannot both be positive."],
+["The equation x² − 4x + m = 0 has two distinct real solutions if and only if:",null,"Δ = 16 − 4m > 0."],
+["The limit of aₙ = (3n² + 1)/(n² − 5n) is:",null,"Divide the numerator and denominator by n²; 3/1 remains."],
+["The sum of the geometric series 6 + 3 + 3/2 + … is:",null,"S = a₁/(1 − r) = 6/(1 − ½) = 12."],
+["The solutions of sin x = ½ in the interval ⟨0, 2π⟩ are:",["π/6 and 5π/6","π/6 and 7π/6","π/3 and 2π/3","π/6 and 11π/6"],"Sine is positive in quadrants I and II: π/6 and π − π/6."],
+["If sin α = 1/3, then cos 2α equals:",null,"cos 2α = 1 − 2sin²α = 1 − 2/9."],
+["The derivative of f(x) = x³ − 6x² + 1 at x = 1 is:",null,"f′(x) = 3x² − 12x, so f′(1) = 3 − 12."],
+["The function f(x) = x³ − 3x is decreasing on the interval:",null,"f′(x) = 3x² − 3 ≤ 0 for −1 ≤ x ≤ 1."],
+["The slope of the tangent line to the graph of f(x) = x² at the point (3, 9) is:",null,"The slope of the tangent is f′(3) = 2 · 3."],
+["On the interval ⟨0, 3⟩ the function f(x) = x³ − 12x attains its minimum at x equal to:",null,"f′(x) = 3x² − 12 = 0 at x = 2; f(2) = −16, f(0) = 0, f(3) = −9. Always check the endpoints too."],
+["ABCD is a quadrilateral inscribed in a circle (cyclic) and angle A = 70°. Angle C measures:",null,"Opposite angles of a cyclic quadrilateral add up to 180°."],
+["A triangle has sides 5, 6 and 7. The cosine of the angle opposite the side of length 7 is:",null,"Law of cosines: (25 + 36 − 49)/(2·5·6) = 12/60."],
+["The distance from P = (1, 2) to the line 3x + 4y − 1 = 0 is:",null,"|3·1 + 4·2 − 1| / √(9 + 16) = 10/5."],
+["Circles centred at (0, 0) and (6, 8) with radii 4 and 6 are:",["externally tangent","disjoint (externally)","intersecting","internally tangent"],"The distance between the centres is 10, exactly the sum of the radii."],
+["A regular square pyramid has base edge 6 and height 4. The height of a lateral face (slant height) is:",null,"A right triangle with the pyramid’s height 4 and half the base edge 3: √(16 + 9)."],
+["The volume of a sphere with radius 3 is:",null,"V = 4/3 · π · 27."],
+["P(A) = 0.5, P(B) = 0.4 and P(A ∩ B) = 0.2. The conditional probability P(A | B) is:",["0.5","0.4","0.2","0.8"],"P(A | B) = P(A ∩ B)/P(B) = 0.2/0.4."],
+["Five different books can be arranged on a shelf in:",["120 ways","25 ways","60 ways","5 ways"],"Permutations: 5! = 120."],
+["A coin is tossed 3 times. The probability of exactly 2 heads is:",null,"Bernoulli trials: C(3,2) · (½)³ = 3/8."],
+["To prove that n³ − n is divisible by 6 for every integer n, it is best to write n³ − n as:",["(n − 1)n(n + 1)","n(n² − 6)","n³ − n = 6k without justification","check n = 1, 2, 3"],"A product of three consecutive integers is divisible by 2 and by 3, hence by 6."],
+["The solution of the equation 4ˣ = 8 is:",null,"4ˣ = 2²ˣ and 8 = 2³, so 2x = 3."],
+["The solution of the equation log₂(x − 1) = 3 is:",null,"x − 1 = 2³ = 8. Check the domain: x > 1."]
+];
+BANK.forEach((q,i)=>{q[4]=EN[i][0];q[5]=EN[i][1]||q[2];q[6]=EN[i][2]});
+const LOGIC = [
+"20% z większej kwoty to więcej niż 20% z mniejszej. Od 100 do 120, potem 20% ze 120 to 24 w dół. Zostaje 96.",
+"Zamień wszystko na potęgi dwójki. Przy mnożeniu wykładniki dodajesz, przy dzieleniu odejmujesz.",
+"Wyciągnij kwadraty spod pierwiastka: 50 = 25·2 i 18 = 9·2. Masz 5 „kawałków √2” minus 3 takie kawałki.",
+"Logarytm pyta: do jakiej potęgi podnieść podstawę? Najpierw zrób z różnicy jeden logarytm, potem: 3 do jakiej potęgi daje 27?",
+"Policz każdy osobno: 2 do której potęgi to 8? 5 do której potęgi to 1/25? Ułamek oznacza potęgę ujemną.",
+"Kwadrat nawiasu to nie kwadrat każdego wyrazu osobno. Zawsze jest jeszcze środkowy wyraz: podwojony iloczyn.",
+"9x² to (3x)², a 16 to 4². Różnica dwóch kwadratów zawsze rozkłada się na (a − b)(a + b).",
+"Narysuj parabolę: ramiona w górę, przecina oś w −1 i 5. Pytamy, gdzie jest pod osią (< 0). To „dołek” między tymi punktami.",
+"Wymnóż nawias, iksy na jedną stronę, liczby na drugą. Sprawdzenie: 3·5 = 15 i 2·7 + 1 = 15.",
+"Iloczyn jest zerem, gdy któryś czynnik jest zerem. Każdy nawias daje osobne rozwiązania, a x² = 4 daje aż dwa: 2 i −2.",
+"Dwie liczby, które razem dają 5, a różnią się o 1. Na logikę: 3 i 2.",
+"Drugie równanie to pierwsze razy 2, więc tak naprawdę masz jedno równanie. Ta sama prosta ma nieskończenie wiele punktów wspólnych ze sobą.",
+"To, co w nawiasie przy x, działa „na odwrót”: x − 3 przesuwa w PRAWO. To, co poza nawiasem, działa normalnie: +2 to w górę.",
+"Nie wolno dzielić przez zero. Szukasz x, dla którego mianownik byłby zerem, i go wyrzucasz.",
+"Od (0, 2) do (3, 8): 3 w prawo i 6 w górę. Na każdy krok w prawo 2 w górę, to jest a. Prosta startuje na osi y w 2, to jest b.",
+"Funkcja liniowa maleje, gdy liczba przy x jest ujemna (prosta idzie w dół). Tą liczbą jest m − 2.",
+"Miejsce zerowe to x, dla którego wynik to 0. Ile razy 3 daje 12? Właśnie tyle wynosi x.",
+"Z postaci (x − p)² + q wierzchołek odczytujesz od razu. Uwaga na znak: (x − 1) oznacza p = 1, a nie −1.",
+"Minus przed x² oznacza ramiona w dół, więc najwyżej jest wierzchołek. Znajdź jego x i wstaw do funkcji.",
+"Sprawdź pary: 1·9 = 9, 3·7 = 21, 4·6 = 24, 5·5 = 25. Iloczyn jest największy, gdy liczby są równe.",
+"Od a₁ do a₁₀ robisz 9 kroków (nie 10!), każdy o 4.",
+"W ciągu geometrycznym zawsze mnożysz przez to samo. Z 2 do 6 to razy 3, więc dalej też razy 3.",
+"Ostatni wyraz to 19. Łącz w pary z końców: 1 + 19, 3 + 17… Każda para daje 20, a par jest 5.",
+"Narysuj trójkąt 3-4-5: naprzeciw kąta jest 3, przeciwprostokątna to 5, więc przy kącie zostaje 4. Cosinus to „przy kącie przez przeciwprostokątną”.",
+"Tangens to „naprzeciw przez przy”. Naprzeciw szukanego kąta leży 5, a przy nim 12.",
+"Jedynka trygonometryczna: sin² + cos² tego samego kąta zawsze daje 1. Nic nie liczysz.",
+"Wzór z karty wzorów: a²√3/4. Wstaw a = 6.",
+"Kąt wpisany patrzy na ten sam łuk z okręgu, a nie ze środka, i jest zawsze dwa razy mniejszy od środkowego.",
+"Pole to „długość razy długość”. Gdy każdy wymiar rośnie 3 razy, pole rośnie 3·3 razy.",
+"Środek leży dokładnie w połowie, więc bierzesz średnią z iksów i średnią z igreków.",
+"Narysuj schodek: 3 w bok i 4 w górę. Odcinek jest przeciwprostokątną, z Pitagorasa wychodzi 5.",
+"Odwróć ułamek i zmień znak: 2 = 2/1, więc prostopadła ma −1/2.",
+"W równaniu okręgu znaki są odwrócone: (y + 3) znaczy, że środek ma y = −3. Po prawej jest r², więc r = √16.",
+"Przekątna kwadratu o boku a to a√2. Skoro przekątna to 4√2, bok to 4. Objętość to bok · bok · bok.",
+"Promień, wysokość i tworząca tworzą trójkąt prostokątny. Tworząca jest najdłuższa, to przeciwprostokątna.",
+"Objętość walca to pole koła na dole razy wysokość.",
+"Wypisz pary z sumą 7: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1). Wszystkich par jest 6·6.",
+"Na pierwszym miejscu nie może być zero: 9 opcji. Na drugim zero już może być, ale nie ta sama cyfra: też 9 opcji.",
+"Najpierw wybierasz przewodniczącego (10 osób), potem zastępcę z pozostałych (9). Mnożysz.",
+"Mediana to środek po ułożeniu od najmniejszej. Przy parzystej liczbie danych bierzesz średnią z dwóch środkowych.",
+"Średnia 7 z czterech liczb oznacza, że razem dają 4·7 = 28. Odejmij to, co już masz.",
+"Jeden przykład niczego nie dowodzi. Trzeba pokazać, że dla KAŻDEGO n wychodzi „3 razy coś”.",
+"Wyłącz x przed nawias. Każdy czynnik może być zerem, sam x też.",
+"1/8 to odwrotność 8, a 8 = 2³. Odwrotność oznacza minus w wykładniku.",
+"|x − 3| to odległość x od 3. Odległość najwyżej 2, więc od 1 do 5.",
+"Szukasz punktu tak samo daleko od −1 i od 3. To dokładnie środek między nimi.",
+"Reszta z dzielenia przez (x − 2) to po prostu wartość wielomianu dla x = 2. Wstaw i policz.",
+"„Podzielny przez (x + 1)” oznacza, że dla x = −1 wychodzi 0. Wstaw −1 i rozwiąż proste równanie.",
+"Suma dwóch liczb dodatnich jest dodatnia. A z wzorów Viète’a suma pierwiastków to −2. Sprzeczność.",
+"Dwa różne rozwiązania to delta większa od zera. Policz deltę z m i rozwiąż nierówność.",
+"Dla ogromnego n liczą się tylko najwyższe potęgi: 3n² i n². Reszta to okruszki.",
+"Każdy kolejny wyraz to połowa poprzedniego. Dokładasz coraz mniej: 6 + 3 + 1,5 + … zbliża się do 12.",
+"Na kole trygonometrycznym sinus to wysokość. Wysokość ½ jest w dwóch miejscach: w I ćwiartce i symetrycznie w II.",
+"Weź wzór z karty: cos 2α = 1 − 2sin²α. Wystarczy wstawić sin α.",
+"Pochodna potęgi: wykładnik schodzi przed x, a sam maleje o 1. Potem wstaw x = 1.",
+"Funkcja maleje tam, gdzie pochodna jest ujemna. Pochodna to parabola z ramionami w górę, ujemna między miejscami zerowymi.",
+"Nachylenie stycznej w punkcie to pochodna w tym punkcie. Pochodna x² to 2x.",
+"Najmniejsza wartość jest albo tam, gdzie pochodna = 0, albo na końcu przedziału. Policz wszystkie kandydatki i porównaj.",
+"W czworokącie wpisanym w okrąg kąty naprzeciw siebie zawsze dopełniają się do 180°.",
+"Twierdzenie cosinusów to „Pitagoras z poprawką”. Bok 7 leży naprzeciw szukanego kąta, więc to on stoi sam po lewej stronie wzoru.",
+"Wzór z karty: wstaw współrzędne punktu do lewej strony równania prostej, weź wartość bezwzględną i podziel przez √(A² + B²).",
+"Policz odległość środków (6 i 8 daje 10) i porównaj z sumą promieni (4 + 6 = 10). Równe, więc okręgi tylko się dotykają.",
+"Wysokość ostrosłupa, połowa boku podstawy i wysokość ściany bocznej tworzą trójkąt prostokątny.",
+"Wzór z karty: V = 4/3 πr³, a 3³ = 27.",
+"Wiesz, że zaszło B. Pytasz, jaką część B stanowi część wspólna z A: 0,2 z 0,4 to połowa.",
+"Na pierwsze miejsce masz 5 książek, na drugie 4, potem 3, 2, 1. Mnożysz.",
+"Wypisz: OOR, ORO, ROO, czyli 3 sposoby. Wszystkich wyników jest 2·2·2 = 8.",
+"Z trzech kolejnych liczb jedna na pewno dzieli się przez 3, a co najmniej jedna jest parzysta.",
+"Sprowadź do jednej podstawy: 4 = 2² i 8 = 2³. Potem porównaj wykładniki.",
+"„Logarytm przy podstawie 2 równa się 3” znaczy: 2³ to liczba pod logarytmem. Więc x − 1 = 8."
+];
+BANK.forEach((q,i)=>{q[7]=LOGIC[i]});
+
+/* ---------- STAN ---------- */
+const LS_KEY = "matura2027-progress-v1";
+let state = {attempts:[],goals:{P:50,R:30}};
+const goals=()=>Object.assign({P:50,R:30},state.goals||{});
+let db = null, docRef = null, saveTimer = null;
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid = () => Math.random().toString(36).slice(2,10)+Date.now().toString(36);
+function toast(t){const el=document.getElementById("toast");el.textContent=t;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("on"),2200)}
+
+function loadLocal(){try{const r=localStorage.getItem(LS_KEY);if(r){const s=JSON.parse(r);if(s&&Array.isArray(s.attempts))state=s;}}catch(e){}}
+function save(){
+  state.updated = Date.now();
+  try{localStorage.setItem(LS_KEY,JSON.stringify(state))}catch(e){}
+  if(docRef){clearTimeout(saveTimer);saveTimer=setTimeout(async()=>{try{await docRef.set(state)}catch(e){if(e&&e.code==="unavailable"){setTimeout(()=>docRef&&docRef.set(state).catch(()=>{}),800+Math.random()*800)}else{docRef=null;setSaveInfo()}}},600)}
+}
+async function initDb(){
+  try{
+    if(!window.claude||!window.claude.use){setSaveInfo();return}
+    const [d,u]=await Promise.all([window.claude.use("db"),window.claude.use("user")]);
+    if(!d||!u){setSaveInfo();return}
+    const id=await u.id(); if(!id){setSaveInfo();return}
+    db=d; docRef=db.collection("data/users/"+id).doc("progress");
+    const snap=await docRef.get();
+    if(snap.exists){const s=snap.data();if(s&&Array.isArray(s.attempts)&&(!state.updated||(s.updated||0)>=state.updated)){state=JSON.parse(JSON.stringify(s));try{localStorage.setItem(LS_KEY,JSON.stringify(state))}catch(e){}}else if(state.attempts.length){save()}}
+    else if(state.attempts.length){save()}
+    setSaveInfo(); renderAll(); fillSheetSelect();
+  }catch(e){setSaveInfo()}
+}
+function setSaveInfo(){const el=document.getElementById("saveInfo");if(el)el.textContent=docRef?"Postępy zapisują się na Twoim koncie i są widoczne tylko dla Ciebie.":"Postępy zapisują się w Safari na tym urządzeniu. Nie czyść danych witryn, bo zapis zniknie."}
+
+/* ---------- ANALIZA ---------- */
+const DAY=86400000;
+function topicStats(id){
+  let wp=0,wm=0,raw=[],sheetsWith=0;
+  const now=Date.now();
+  for(const a of state.attempts){
+    let p=0,m=0;
+    for(const it of a.items) if(it.topic===id){p+=it.pts;m+=it.max}
+    if(!m) continue;
+    if(a.type==="arkusz") sheetsWith++;
+    const w=Math.pow(.5,(now-a.date)/(30*DAY))*(a.type==="arkusz"?1:.6);
+    wp+=w*p; wm+=w*m; raw.push({date:a.date,r:p/m,m});
+  }
+  const totalMax=raw.reduce((s,x)=>s+x.m,0);
+  const mastery=wm?wp/wm:null;
+  raw.sort((a,b)=>a.date-b.date);
+  let trend=null;
+  if(raw.length>=2){const last=raw[raw.length-1].r;const prev=raw.slice(0,-1);const pm=prev.reduce((s,x)=>s+x.r,0)/prev.length;const d=last-pm;trend=d>.1?1:d<-.1?-1:0}
+  return {mastery,trend,sheetsWith,totalMax,count:raw.length};
+}
+function status(s){
+  if(s.mastery===null) return ["Nie sprawdzone","st-brak"];
+  if(s.totalMax<3) return ["Za mało danych","st-brak"];
+  if(s.mastery<.4) return ["Braki","st-braki"];
+  if(s.mastery<.7) return ["Do utrwalenia","st-utrwal"];
+  return ["Opanowane","st-ok"];
+}
+function priorities(){
+  const out=[];
+  for(const lvl of ["P","R"]) for(const t of TOPICS[lvl]){
+    const s=topicStats(t.id);
+    const gap=s.mastery===null?.6:(1-s.mastery);
+    const lvlW=lvl==="P"?1.5:(t.easy?1:.45);
+    out.push({t,lvl,s,score:t.f*gap*lvlW});
+  }
+  return out.sort((a,b)=>b.score-a.score);
+}
+function sheets(lvl){return state.attempts.filter(a=>a.type==="arkusz"&&a.level===lvl).sort((a,b)=>a.date-b.date).map(a=>{const p=a.items.reduce((s,i)=>s+i.pts,0),m=a.items.reduce((s,i)=>s+i.max,0);return{a,pct:m?p/m:0,p,m}})}
+const pct=x=>Math.round(x*100)+"%";
+
+/* ---------- RENDER ---------- */
+function daysTo(y,m,d){const t=new Date(y,m-1,d);const n=new Date();n.setHours(0,0,0,0);return Math.max(0,Math.round((t-n)/DAY))}
+function renderCount(){document.getElementById("dP").textContent=daysTo(2027,5,5);document.getElementById("dR").textContent=daysTo(2027,5,11)}
+function renderPhase(){
+  const n=new Date(), y=n.getFullYear(), md=(n.getMonth()+1)*100+n.getDate();
+  const nSheets=state.attempts.filter(a=>a.type==="arkusz").length;
+  let t;
+  if(y>2027||(y===2027&&md>511)) t="Matura za Tobą. Trzymam kciuki za wyniki!";
+  else if(nSheets===0) t="Zacznij od diagnozy: rozwiąż jeden pełny arkusz z podstawy, sprawdź go z kluczem i wpisz w zakładce „Arkusze”. Od tego zależą wszystkie podpowiedzi.";
+  else if(y===2026||(y===2027&&md<=131)) t="Teraz etap 1: liczby, algebra, równania i funkcje z podstawy. Rozszerzenie raz w tygodniu, tylko działy „na 30%”: wielomiany, wartość bezwzględna.";
+  else if(y===2027&&md<=315) t="Teraz etap 2: ciągi, trygonometria, geometria, prawdopodobieństwo i statystyka. Rozszerzenie dwa razy w tygodniu, działy „na 30%”: pochodna, prawdopodobieństwo, równania trygonometryczne, geometria analityczna.";
+  else if(y===2027&&md<=425) t="Teraz etap 3: co tydzień jeden pełny arkusz z podstawy i jeden z rozszerzenia. Między arkuszami powtarzaj tylko działy z listy obok.";
+  else t="Ostatnia prosta: bez nowych działów. Przeglądaj błędy, zrób arkusz na rozgrzewkę, wysypiaj się.";
+  document.getElementById("phase").textContent=t;
+}
+function renderTodo(){
+  const list=priorities().slice(0,6);
+  const ol=document.getElementById("todo");
+  ol.innerHTML=list.map((x,i)=>{
+    const [st,cls]=status(x.s);const [fq,fc]=FREQ[x.t.f];
+    const why=x.s.mastery===null?"Jeszcze nie sprawdzone, a pojawia się na maturze "+fq+".":"Twoje opanowanie: "+pct(x.s.mastery)+".";
+    return `<li><span class="n">${i+1}</span><div><b>${esc(x.t.n)}</b><span class="en">${esc(x.t.en)}</span>
+      <span class="tag ${x.lvl==="P"?"t-zawsze":"t-czesto"}">${x.lvl==="P"?"podstawa":"rozszerzenie"}</span><span class="tag ${cls}">${st}</span>${x.t.easy?'<span class="tag st-ok">na 30%</span>':''}
+      <div class="small muted">${esc(why)} ${esc(x.t.tip)}<br>EN: ${esc(x.t.terms)}</div>
+      <button class="btn ghost small" style="margin-top:6px;padding:5px 10px" data-train="${x.t.id}">Trenuj ten dział</button></div></li>`}).join("");
+  ol.querySelectorAll("[data-train]").forEach(b=>b.onclick=()=>{const id=b.dataset.train;document.getElementById("tLvl").value=id[0];fillTopicSelect();document.getElementById("tTopic").value=id;location.hash="trening";startQuiz()});
+}
+function renderSheetStats(){
+  const el=document.getElementById("sheetStats");const parts=[];
+  for(const [lvl,name] of [["P","Podstawa"],["R","Rozszerzenie"]]){
+    const s=sheets(lvl);
+    if(!s.length){parts.push(`<div><span>${name}</span><b class="muted">brak arkuszy</b></div>`);continue}
+    const last3=s.slice(-3);const avg=last3.reduce((a,x)=>a+x.pct,0)/last3.length;
+    const g=goals()[lvl]/100;const diff=Math.round((g-avg)*100);
+    parts.push(`<div><span>${name}: średnia z ostatnich ${last3.length}</span><div class="big">${pct(avg)}</div><span>ostatni: ${pct(s[s.length-1].pct)}. ${diff>0?"Do celu brakuje "+diff+" pkt proc.":"Cel osiągnięty."}${lvl==="P"&&avg<.3?" Poniżej progu 30%.":""}</span></div>`);
+  }
+  const G=goals();
+  el.innerHTML=parts.join("")+`<div class="goal small" style="width:100%"><span>Twoje cele (możesz zmienić)</span><label>Podstawa <input type="number" min="30" max="100" id="gP" value="${G.P}">%</label> &nbsp; <label>Rozszerzenie <input type="number" min="0" max="100" id="gR" value="${G.R}">%</label></div>`;
+  ["P","R"].forEach(l=>document.getElementById("g"+l).onchange=e=>{const v=Math.min(100,Math.max(0,parseInt(e.target.value)||0));state.goals=Object.assign(goals(),{[l]:v});save();renderSheetStats()});
+  renderChart();
+}
+function renderChart(){
+  const P=sheets("P"),R=sheets("R");const el=document.getElementById("chart");
+  if(P.length+R.length<2){el.innerHTML='<p class="muted small">Wykres pojawi się po wpisaniu co najmniej dwóch arkuszy.</p>';return}
+  const W=440,H=180,L=34,B=22,T=10,Rr=10;
+  const all=P.concat(R).map(x=>x.a.date);const t0=Math.min(...all),t1=Math.max(...all);const span=Math.max(t1-t0,DAY);
+  const X=d=>L+(W-L-Rr)*(d-t0)/span, Y=v=>T+(H-T-B)*(1-v);
+  let g="";
+  for(const v of [0,.3,.5,.7,1]){g+=`<line x1="${L}" x2="${W-Rr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" ${v===.3?'stroke-dasharray="4 4" stroke="var(--red)"':''}/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--muted)">${v*100}%</text>`}
+  const G=goals();g+=`<line x1="${L}" x2="${W-Rr}" y1="${Y(G.P/100)}" y2="${Y(G.P/100)}" stroke="var(--ink)" stroke-dasharray="2 5"/><line x1="${L}" x2="${W-Rr}" y1="${Y(G.R/100)}" y2="${Y(G.R/100)}" stroke="var(--amber)" stroke-dasharray="2 5"/>`;
+  const line=(arr,c)=>arr.length?`<polyline fill="none" stroke="${c}" stroke-width="2.5" points="${arr.map(x=>X(x.a.date)+","+Y(x.pct)).join(" ")}"/>`+arr.map(x=>`<circle cx="${X(x.a.date)}" cy="${Y(x.pct)}" r="4" fill="${c}"><title>${esc(x.a.label)}: ${pct(x.pct)}</title></circle>`).join(""):"";
+  el.innerHTML=`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Wyniki arkuszy w czasie">${g}${line(P,"var(--ink)")}${line(R,"var(--amber)")}</svg>
+  <p class="small muted" style="margin:4px 0 0"><span style="color:var(--ink);font-weight:700">●</span> podstawa &nbsp; <span style="color:var(--amber);font-weight:700">●</span> rozszerzenie &nbsp; czerwona linia: próg 30%, kropkowane: Twoje cele</p>`;
+}
+function renderStrong(){
+  const ok=[];for(const lvl of ["P","R"])for(const t of TOPICS[lvl]){const s=topicStats(t.id);if(status(s)[0]==="Opanowane")ok.push(t.n+(lvl==="R"?" (R)":""))}
+  document.getElementById("strong").innerHTML=ok.length?"<p style='margin:0'>"+ok.map(esc).join(", ")+".</p><p class='muted' style='margin:6px 0 0'>Wracaj do nich raz na 2–3 tygodnie, żeby nie wypadły z głowy.</p>":"<p class='muted' style='margin:0'>Tu pojawią się działy, w których masz co najmniej 70%.</p>";
+}
+let lvlView="P";
+function renderTopics(){
+  const nSheets=state.attempts.filter(a=>a.type==="arkusz"&&a.level===lvlView).length;
+  document.getElementById("topicRows").innerHTML=TOPICS[lvlView].map(t=>{
+    const s=topicStats(t.id);const [st,cls]=status(s);const [fq,fc]=FREQ[t.f];
+    const m=s.mastery;const col=m===null?"var(--line)":m<.4?"var(--red)":m<.7?"var(--amber)":"var(--green)";
+    const tr=s.trend===null?"–":s.trend>0?'<span style="color:var(--green)">rośnie</span>':s.trend<0?'<span style="color:var(--red)">spada</span>':"bez zmian";
+    return `<tr><td><b>${esc(t.n)}</b><span class="en">${esc(t.en)}</span><div class="small muted">${esc(t.tip)}<br>EN: ${esc(t.terms)}</div></td>
+      <td><span class="tag ${fc}">${fq}</span>${t.easy?'<br><span class="tag st-ok" style="margin-top:4px">na 30%</span>':''}</td>
+      <td>${nSheets?s.sheetsWith+" z "+nSheets:"–"}</td>
+      <td><div class="bar"><i style="width:${m===null?0:Math.round(m*100)}%;background:${col}"></i></div><span class="small muted">${m===null?"brak danych":pct(m)}</span></td>
+      <td class="small">${tr}</td><td><span class="tag ${cls}">${st}</span></td></tr>`}).join("");
+}
+function renderHistory(){
+  const h=[...state.attempts].sort((a,b)=>b.date-a.date);
+  const ul=document.getElementById("hist");
+  if(!h.length){ul.innerHTML='<li class="muted">Nic tu jeszcze nie ma. Wpisz pierwszy arkusz albo zrób trening.</li>';return}
+  ul.innerHTML=h.map(a=>{const p=a.items.reduce((s,i)=>s+i.pts,0),m=a.items.reduce((s,i)=>s+i.max,0);
+    return `<li><div><b>${esc(a.label)}</b><div class="small muted">${new Date(a.date).toLocaleDateString("pl-PL")} · ${a.type==="arkusz"?"arkusz":"trening"} · ${p}/${m} pkt (${m?pct(p/m):"–"})</div></div>
+    <button class="btn danger small" style="padding:5px 10px" data-del="${a.id}">Usuń</button></li>`}).join("");
+  ul.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Na pewno usunąć?";setTimeout(()=>{b.dataset.sure="";b.textContent="Usuń"},4000);return}state.attempts=state.attempts.filter(a=>a.id!==b.dataset.del);save();renderAll();toast("Usunięto wpis")});
+}
+function renderAll(){renderCount();renderToday();renderPhase();renderTodo();renderSheetStats();renderStrong();renderTopics();renderHistory()}
+
+/* ---------- ARKUSZ ---------- */
+function topicOptions(lvl,sel){return '<option value="">– wybierz –</option>'+TOPICS[lvl].map(t=>`<option value="${t.id}" ${t.id===sel?"selected":""}>${esc(t.n)}</option>`).join("")}
+function genRows(){
+  const lvl=document.getElementById("aLvl").value;const n=Math.min(45,Math.max(1,parseInt(document.getElementById("aN").value)||1));
+  let h="";for(let i=1;i<=n;i++)h+=`<div class="trow"><b>Zad. ${i}</b><select data-k="t" aria-label="Dział zadania ${i}">${topicOptions(lvl)}</select><span class="pts"><input class="num" data-k="p" type="number" inputmode="numeric" min="0" value="0" aria-label="Zdobyte punkty"> z <input class="num" data-k="m" type="number" inputmode="numeric" min="1" value="1" aria-label="Maksimum punktów"> pkt</span></div>`;
+  document.getElementById("aRows").innerHTML=h;updSum();
+}
+function readRows(){return [...document.querySelectorAll("#aRows .trow")].map(tr=>({topic:tr.querySelector('[data-k="t"]').value,pts:Math.max(0,parseInt(tr.querySelector('[data-k="p"]').value)||0),max:Math.max(1,parseInt(tr.querySelector('[data-k="m"]').value)||1)})).filter(r=>r.topic)}
+function updSum(){const r=readRows();const p=r.reduce((s,x)=>s+x.pts,0),m=r.reduce((s,x)=>s+x.max,0);const bad=r.some(x=>x.pts>x.max);document.getElementById("aSum").textContent=(m?`Razem: ${p}/${m} pkt (${pct(p/m)})`:"Wybierz dział przy zadaniach.")+(bad?" Uwaga: w którymś zadaniu zdobyte punkty przekraczają maksimum.":"");}
+function saveSheet(){
+  const items=readRows();
+  if(!items.length){toast("Przypisz dział do co najmniej jednego zadania");return}
+  if(items.some(x=>x.pts>x.max)){toast("Popraw punkty: zdobyte nie mogą przekraczać maksimum");return}
+  const lvl=document.getElementById("aLvl").value;
+  const label=`Arkusz ${lvl==="P"?"podstawowy":"rozszerzony"} ${document.getElementById("aSes").value} ${document.getElementById("aYear").value}`;
+  state.attempts.push({id:uid(),type:"arkusz",level:lvl,label,date:Date.now(),items});
+  save();renderAll();genRows();toast("Zapisano arkusz");location.hash="pulpit";
+}
+
+
+/* ---------- ARKUSZE CKE (mapa zadań; klucz do zamkniętych rozwiązany samodzielnie) ---------- */
+const C=(n,t,k,opts)=>({n,t,max:1,k,opts}), O=(n,t,max,note)=>({n,t,max,open:true,note}), PF=(n,t,pf)=>({n,t,max:1,pf}), FI=(n,t,fill)=>({n,t,max:1,fill}), OUT=(n,t,max,why)=>({n,t,max,out:true,why});
+const AB123=["A1","A2","A3","B1","B2","B3"];
+const ABS_OUT="Nierówność z wartością bezwzględną: od 2025 nie ma jej w wymaganiach na podstawie.";
+const SHEETS=[
+ {id:"pp-2025-08",level:"P",label:"Sierpień 2025 (poprawkowa)",pdf:"https://www.matemaks.pl/arkusze/arkusz-2025-sierpien-pp.pdf",tasks:[
+  C("1","P1","C"),C("2","P1","D"),C("3","P1","C"),C("4","P2","A"),O("5","P16",2),C("6","P3","A"),C("7","P4","A"),O("8","P17",3),O("9","P4",2),C("10","P4","C"),
+  O("11","P5",2),O("12.1","P6",2),O("12.2","P6",2),C("13","P7","A"),C("14.1","P8","C"),PF("14.2","P8",["F","F"]),C("14.3","P8","D"),C("15","P9","C"),C("16","P9","B"),
+  C("17","P9","B"),C("18","P9","B"),C("19","P10","D"),C("20","P10","D"),C("21.1","P11","D"),C("21.2","P11","B"),C("22.1","P11","B"),C("22.2","P11","A"),PF("23","P11",["P","F"]),
+  FI("24","P12","0"),PF("25","P12",["P","P"]),O("26","P13",4),C("27","P13","D"),C("28","P14","C"),O("29","P14",2),O("30","P15",3),O("31","P8",2,"Optymalizacja z funkcją kwadratową.")]},
+ {id:"pp-2025-06",level:"P",label:"Czerwiec 2025 (dodatkowa)",pdf:"https://www.matemaks.pl/arkusze/arkusz-2025-czerwiec-pp.pdf",tasks:[
+  C("1","P1","B"),C("2","P1","B"),PF("3","P2",["P","F"]),C("4","P1","D"),O("5","P16",3),C("6","P4","C"),C("7","P4","B"),O("8","P5",2),O("9","P4",2),O("10","P6",4),
+  C("11","P7","D"),C("12","P7","A"),O("13","P8",3),C("14.1","P9","B"),PF("14.2","P9",["F","P"]),C("15.1","P9","A"),C("15.2","P9","A"),C("16","P9","C"),C("17","P10","C"),
+  PF("18","P10",["F","P"]),C("19.1","P11","B"),C("19.2","P11","D"),C("20","P11","C"),C("21","P11","A"),O("22","P12",2),C("23","P12","D"),O("24","P13",4),C("25","P13","A"),
+  C("26","P13","C"),O("27","P14",2),C("28","P14","B"),C("29","P15","C"),O("30","P15",3),C("31","P8","A")]},
+ {id:"pp-2025-05",level:"P",label:"Maj 2025",pdf:"https://www.matemaks.pl/arkusze/arkusz-2025-maj-pp.pdf",tasks:[
+  C("1","P1","B"),C("2","P1","B"),C("3","P2","A"),C("4","P3","C"),O("5","P16",2),O("6","P4",1,"Odpowiedź na rysunku: sprawdź z kluczem CKE."),C("7","P4","A"),C("8","P3","C"),
+  O("9","P1",2),O("10","P4",2),O("11","P6",4),O("12.1","P8",2),C("12.2","P8","A"),FI("12.3","P8","6"),C("13","P7","C"),C("14.1","P9","D"),PF("14.2","P9",["F","F"]),
+  O("15","P9",3),C("16","P9","B"),C("17","P10","C"),C("18.1","P10","D"),C("18.2","P10","A"),C("19","P11","C"),C("20","P11","B"),PF("21","P11",["F","P"]),
+  C("22","P12","C"),C("23","P12","B"),C("24","P12","B"),O("25","P13",3),C("26","P13","A"),C("27","P14","A"),C("28","P14","D"),C("29","P15","C"),O("30","P15",2),O("31","P8",4,"Optymalizacja z funkcją kwadratową.")]},
+ {id:"pp-2024-05",level:"P",label:"Maj 2024",pdf:"https://www.oke.waw.pl/wp-content/uploads/OKE_WARSZAWA/EM/EM_2023/Arkusze/Arkusze_2024/Matematyka/MMAP-P0-100-A-2405-arkusz.pdf",tasks:[
+  OUT("1","P4",1,ABS_OUT),C("2","P1","B"),O("3","P16",2),C("4","P2","C"),C("5","P3","B"),C("6","P4","D"),C("7","P17","B"),PF("8","P17",["P","F"]),O("9","P17",3),C("10","P5","A"),
+  O("11","P5",1,"Odpowiedź zależy od rysunku: sprawdź z kluczem CKE."),C("12","P7","D"),C("13","P7","D"),O("14.1","P8",1,"Odczyt z wykresu."),O("14.2","P8",1,"Odczyt z wykresu."),O("14.3","P8",1,"Odczyt z wykresu."),O("14.4","P6",2),
+  PF("15","P9",["P","F"]),C("16","P9","B2",AB123),O("17","P9",2),O("18","P10",2,"Poprawne odpowiedzi: B i F."),C("19","P10","B"),C("20","P11","B"),C("21","P11","D"),C("22","P11","C"),C("23","P12","A"),
+  O("24","P12",2),C("25.1","P13","C"),O("25.2","P13",1,"Odpowiedź na rysunku: sprawdź z kluczem CKE."),FI("26","P13","4"),C("27","P14","C"),C("28","P15","A"),O("29","P15",1,"Odczyt z diagramu."),O("30","P14",2),O("31","P8",4,"Optymalizacja.")]},
+ {id:"pp-2023-05",level:"P",label:"Maj 2023",pdf:"https://www.matemaks.pl/arkusze/arkusz-2023-maj-pp.pdf",tasks:[
+  OUT("1","P4",1,ABS_OUT),C("2","P1","A"),O("3","P16",2),C("4","P2","D"),C("5","P3","A"),C("6","P4","C"),C("7","P4","D"),C("8","P17","A"),O("9","P17",3),
+  O("10","P5",1,"Odpowiedź zależy od rysunku: sprawdź z kluczem CKE."),O("11","P5",2,"Poprawne odpowiedzi: C i E."),O("12.1","P6",1,"Odczyt z wykresu."),O("12.2","P6",1,"Odczyt z wykresu."),O("12.3","P6",1,"Odczyt z wykresu."),
+  O("13","P7",1,"Odczyt z wykresu."),C("14","P8","A"),C("15","P9","D"),C("16","P9","C"),O("17","P9",2),C("18","P10","D"),C("19","P10","A"),C("20","P11","B"),C("21","P11","B"),O("22","P11",2),
+  C("23","P12","A2",AB123),C("24","P12","D"),C("25","P13","B"),O("26","P13",4),C("27","P13","B"),C("28","P14","C"),O("29","P15",2,"Odczyt z diagramu."),O("30","P14",2),PF("31.1","P8",["F","P"]),O("31.2","P8",2)]},
+ {id:"pr-2026-06",level:"R",label:"Czerwiec 2026 (dodatkowa)",pdf:"https://www.otouczelnie.pl/assets/uploads/matura_arkusze/13e9c-Matura-matematyka-(czerwiec-2026)-poziom-rozszerzony-(formula-2023).pdf",tasks:[
+  O("1","R13",2),O("2","R11",3),O("3","R6",3),O("4","R12",3),O("5","R8",3,"Dowód geometryczny."),O("6","R11",4),O("7","R4",4),O("8","R4",4),O("9","R8",4),O("10","R5",4),
+  O("11","R3",5),O("12","R10",5),O("13.1","R7",2),O("13.2","R7",4)]},
+ {id:"pr-2025-06",level:"R",label:"Czerwiec 2025 (dodatkowa)",pdf:"https://www.otouczelnie.pl/assets/uploads/matura_arkusze/eedc4-Matura-matematyka-(czerwiec-2025)-poziom-rozszerzony-(formula-2023).pdf",tasks:[
+  O("1","R11",3),O("2","R13",3,"Dowód z logarytmami."),O("3","R11",3),O("4","R8",3),O("5","R3",4),O("6","R5",4),O("7","R8",4),O("8","R6",4),O("9","R4",5),O("10","R10",5),
+  O("11","R9",6),O("12.1","R7",2),O("12.2","R7",4)]},
+ {id:"pr-2025-05",level:"R",label:"Maj 2025",pdf:"https://oke.poznan.pl/files/cms/875/mmap_r0_200_a_2505_arkusz.pdf",tasks:[
+  O("1","R13",2),O("2","R12",3),O("3","R8",3),O("4","R11",3),O("5","R1",4),O("6","R4",4),O("7","R8",4,"Dowód w trapezie."),O("8","R9",5),O("9","R5",5),O("10","R10",5),
+  O("11","R3",6),O("12.1","R7",2),O("12.2","R7",4)]}
+];
+const sheetMax=S=>S.tasks.reduce((s,t)=>s+(t.out?0:t.max),0);
+let sh=null;
+function fillSheetSelect(){
+  const sel=document.getElementById("shSel");const cur=sel.value;
+  const opt=x=>{const done=state.attempts.filter(a=>a.sheetId===x.id);let tag="";if(done.length){const a=done[done.length-1];const p=a.items.reduce((s,i)=>s+i.pts,0),m=a.items.reduce((s,i)=>s+i.max,0);tag=" (zrobiony: "+pct(p/m)+")"}return `<option value="${x.id}">${esc(x.label+tag)}</option>`};
+  sel.innerHTML='<option value="">– wybierz arkusz –</option><optgroup label="Poziom podstawowy">'+SHEETS.filter(x=>x.level==="P").map(opt).join("")+'</optgroup><optgroup label="Poziom rozszerzony">'+SHEETS.filter(x=>x.level==="R").map(opt).join("")+'</optgroup><option value="manual">Inny arkusz, np. próbny Operon (wpisuję ręcznie)</option>';
+  sel.value=cur;
+}
+function ptsSelect(max,val,dis){let h=`<select data-pts ${dis?"disabled":""} aria-label="Punkty">`;for(let v=0;v<=max;v++)h+=`<option ${v===val?"selected":""}>${v}</option>`;return h+`</select> z ${max} pkt`}
+function renderSheet(){
+  const id=document.getElementById("shSel").value;const box=document.getElementById("shBox");
+  document.getElementById("manualPanel").hidden=id!=="manual";
+  if(!id||id==="manual"){box.innerHTML=id==="manual"?'<p class="small muted">Formularz do ręcznego wpisywania jest poniżej.</p>':"";sh=null;return}
+  const S=SHEETS.find(x=>x.id===id);sh={S,ans:{},checked:false};
+  const lvl=S.level;
+  box.innerHTML=`<div class="row"><a class="btn ghost" href="${S.pdf}" target="_blank" rel="noopener" style="text-decoration:none">Otwórz arkusz (PDF)</a><span class="small muted">Zasady oceniania znajdziesz na cke.gov.pl. Do zdobycia: ${sheetMax(S)} pkt.</span></div>
+  <div class="trows" style="margin-top:12px">${S.tasks.map((t,i)=>{
+    const T=ALLT[t.t];let inp="";
+    if(t.out) return `<div class="trow" data-i="${i}" style="opacity:.6"><b>Zad. ${t.n}</b><div><div class="small muted">${esc(T.n)}</div><span class="small">Pomiń. ${esc(t.why)}</span></div><span class="pts small muted">nie liczy się</span></div>`;
+    if(t.k) inp=`<div class="seg" data-kind="k" style="flex-wrap:wrap">${(t.opts||["A","B","C","D"]).map(L=>`<button type="button" data-v="${L}" aria-pressed="false">${L}</button>`).join("")}</div>`;
+    else if(t.pf) inp=t.pf.map((_,j)=>`<div style="margin:3px 0"><span class="small">Zdanie ${j+1}: </span><span class="seg" data-kind="pf" data-j="${j}"><button type="button" data-v="P" aria-pressed="false">P</button><button type="button" data-v="F" aria-pressed="false">F</button></span></div>`).join("");
+    else if(t.fill!==undefined) inp=`<input data-kind="fill" type="text" inputmode="decimal" placeholder="Twoja odpowiedź" style="width:150px">`;
+    else inp=`<span class="small muted">Zadanie otwarte: wpisz punkty według zasad oceniania.${t.note?" "+esc(t.note):""}</span>`;
+    return `<div class="trow" data-i="${i}"><b>Zad. ${t.n}</b><div><div class="small muted">${esc(T.n)}</div>${inp}<div class="res small"></div></div><span class="pts">${t.open?ptsSelect(t.max,0,false):'<span class="small muted">po sprawdzeniu</span>'}</span></div>`}).join("")}</div>
+  <div class="row"><span id="shSum" class="muted"></span><button class="btn" id="shCheck" type="button">Sprawdź odpowiedzi</button><button class="btn" id="shSave" type="button" hidden>Zapisz wynik</button></div>`;
+  box.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{
+    const seg=b.parentElement;seg.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
+    const i=+b.closest(".trow").dataset.i;if(seg.dataset.kind==="k")sh.ans[i]=b.dataset.v;else{sh.ans[i]=sh.ans[i]||[];sh.ans[i][+seg.dataset.j]=b.dataset.v}
+  }));
+  box.querySelectorAll('[data-kind="fill"]').forEach(inp=>inp.addEventListener("input",()=>{sh.ans[+inp.closest(".trow").dataset.i]=inp.value}));
+  document.getElementById("shCheck").addEventListener("click",checkSheet);
+  document.getElementById("shSave").addEventListener("click",saveCkeSheet);
+  box.addEventListener("change",e=>{if(e.target.matches("[data-pts]"))sheetSum()});
+}
+function norm(v){return String(v==null?"":v).replace(",",".").replace(/\s/g,"")}
+function checkSheet(){
+  const S=sh.S;let good=0,auto=0;
+  S.tasks.forEach((t,i)=>{
+    if(t.open||t.out) return;
+    auto++;const row=document.querySelector(`#shBox .trow[data-i="${i}"]`);const a=sh.ans[i];let ok=false,right="";
+    if(t.k){ok=a===t.k;right=t.k}
+    else if(t.pf){ok=!!a&&t.pf.every((v,j)=>a[j]===v);right=t.pf.join(", ")}
+    else {ok=norm(a)!==""&&parseFloat(norm(a))===parseFloat(t.fill);right=t.fill}
+    if(ok)good++;
+    row.querySelector(".res").innerHTML=ok?'<span style="color:var(--green);font-weight:700">Dobrze</span>':`<span style="color:var(--red);font-weight:700">${a?"Źle":"Brak odpowiedzi"}.</span> Poprawna: <b>${esc(right)}</b>`;
+    row.querySelector(".pts").innerHTML=ptsSelect(1,ok?1:0,false);
+  });
+  sh.checked=true;document.getElementById("shSave").hidden=false;
+  toast(`Zamknięte: ${good} z ${auto} dobrze`);sheetSum();
+}
+function sheetSum(){const sels=[...document.querySelectorAll("#shBox [data-pts]")];const p=sels.reduce((s,x)=>s+(+x.value||0),0);const m=sheetMax(sh.S);document.getElementById("shSum").textContent=`Razem: ${p} z ${m} pkt (${pct(p/m)})`}
+function saveCkeSheet(){
+  if(!sh||!sh.checked){toast("Najpierw kliknij „Sprawdź odpowiedzi”");return}
+  const items=sh.S.tasks.map((t,i)=>{if(t.out)return null;const sel=document.querySelector(`#shBox .trow[data-i="${i}"] [data-pts]`);return{topic:t.t,pts:sel?+sel.value:0,max:t.max}}).filter(Boolean);
+  state.attempts.push({id:uid(),type:"arkusz",level:sh.S.level,label:(sh.S.level==="P"?"Podstawa: ":"Rozszerzenie: ")+sh.S.label,sheetId:sh.S.id,date:Date.now(),items});
+  save();renderAll();fillSheetSelect();document.getElementById("shSel").value="";renderSheet();toast("Zapisano wynik arkusza");location.hash="pulpit";
+}
+
+
+/* ---------- PLAN NA DZIŚ ---------- */
+const WEEKS=[
+ {from:"2026-11-23",start:true,P:["P1"],arkP:"pp-2025-05"},
+ {from:"2026-11-30",P:["P1"],arkP:"pp-2025-05"},
+ {from:"2026-12-07",P:["P1","P2"],R:["R2"]},
+ {from:"2026-12-14",P:["P3"],R:["R2"]},
+ {from:"2026-12-21",P:["P1","P2","P3"],light:true},
+ {from:"2026-12-28",P:["P4"],arkP:"pp-2025-06",light:true},
+ {from:"2027-01-04",P:["P5","P7"],R:["R1"]},
+ {from:"2027-01-11",P:["P6"],R:["R1"]},
+ {from:"2027-01-18",P:["P8"],R:["R6"]},
+ {from:"2027-01-25",P:["P8"],R:["R6"],arkP:"pp-2025-08"},
+ {from:"2027-02-01",P:["P9"],R:["R7"],satR:true},
+ {from:"2027-02-08",P:["P10"],R:["R11"],satR:true},
+ {from:"2027-02-15",P:["P11"],R:["R11"],satR:true},
+ {from:"2027-02-22",P:["P12"],R:["R5"],arkP:"pp-2024-05"},
+ {from:"2027-03-01",P:["P13"],R:["R9"],satR:true},
+ {from:"2027-03-08",P:["P14","P15"],R:["R4"],satR:true},
+ {from:"2027-03-15",P:["P16","P17"],R:["R2","R1","R6","R7","R11","R5","R9","R4"],arkP:"pp-2023-05"},
+ {from:"2027-03-22",phase:"B",arkP:"manual",arkR:"pr-2025-05"},
+ {from:"2027-03-29",phase:"B",arkR:"pr-2025-06"},
+ {from:"2027-04-05",phase:"B",arkP:"manual",arkR:"pr-2026-06"},
+ {from:"2027-04-12",phase:"B",arkP:"manual",arkR:"manual"},
+ {from:"2027-04-19",phase:"B",arkP:"manual",arkR:"manual"},
+ {from:"2027-04-26",phase:"F",arkP:"pp-2025-05",redo:true},
+ {from:"2027-05-03",phase:"E"},
+ {from:"2027-05-12",phase:"X"}
+];
+const ds=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const parseD=x=>{const [y,m,d]=x.split("-").map(Number);return new Date(y,m-1,d)};
+const DAYN=["niedziela","poniedziałek","wtorek","środa","czwartek","piątek","sobota"];
+const tn=ids=>ids.map(id=>ALLT[id].n).join(", ");
+function curWeek(now){let w=WEEKS[0],i=0;WEEKS.forEach((x,k)=>{if(parseD(x.from)<=now){w=x;i=k}});return{w,i}}
+function quizCount(day,lvl){return state.attempts.filter(a=>a.type==="trening"&&a.level===lvl&&ds(new Date(a.date))===day).reduce((s,a)=>s+a.items.reduce((t,i)=>t+i.max,0),0)}
+function manualCount(day,key){return ((state.daily||{})[day]||{})[key]||0}
+function sheetDone(id,lvl,since){return state.attempts.some(a=>a.type==="arkusz"&&a.date>=since.getTime()&&(id==="manual"?(a.level===lvl&&!a.sheetId):a.sheetId===id))}
+function poolSize(topics){return BANK.filter(q=>topics.includes(q[0])).length}
+function buildToday(now){
+  const day=ds(now),dow=now.getDay(),{w,i}=curWeek(now);const ws=parseD(w.from);const items=[];
+  const tr=(lvl,topics,label,cap)=>{const t=Math.min(cap,topics==="auto"?8:poolSize(topics));items.push({kind:"quiz",lvl,topics,label,target:t,done:Math.min(t,quizCount(day,lvl))})};
+  const man=(key,label,target,desc)=>items.push({kind:"man",key,label,desc,target,done:manualCount(day,key)});
+  const ark=(id,lvl)=>{if(!id)return;const S=SHEETS.find(x=>x.id===id);const since=(w.start||id==="pp-2025-05"&&!w.redo)?new Date(2000,0,1):ws;
+    items.push({kind:"ark",id,lvl,label:id==="manual"?(lvl==="P"?"Arkusz z podstawy spoza listy (próbna ze szkoły, Operon albo inny arkusz CKE w PDF), wpisz przez „Inny arkusz”":"Arkusz z rozszerzenia spoza listy, wpisz przez „Inny arkusz”"):"Arkusz: "+(lvl==="P"?"podstawa, ":"rozszerzenie, ")+S.label+(w.redo?" (drugi raz, porównaj z diagnozą)":""),target:1,done:sheetDone(id,lvl,since)?1:0})};
+  const weekend=dow===0||dow===6;let head="",note="";
+  if(w.phase==="X"){head="Matura za Tobą.";}
+  else if(w.phase==="E"){head="Tydzień matur. Podstawa 5 maja, rozszerzenie 11 maja.";note="Bez nowego materiału: krótko przejrzyj zeszyt błędów i kartę wzorów, wysypiaj się.";if(!weekend&&dow!==2)man("bledy","Zeszyt błędów: przejrzyj i rozwiąż ponownie",3)}
+  else if(w.start){head="Start: poznaj aplikację i zrób diagnozę.";
+    if(!weekend)tr("P",w.P,"Trening: "+tn(w.P),8);
+    ark(w.arkP,"P");if(!weekend)note="Arkusz diagnostyczny zrób w weekend: 180 minut, karta wzorów, kalkulator. Potem zaznacz odpowiedzi w zakładce „Arkusze”."}
+  else if(w.phase==="B"){head="Tydzień "+i+": arkusze i powtórka najsłabszych działów.";
+    if(dow===1||dow===3||dow===5){tr("P","auto","Trening: najsłabsze działy (podstawa)",8);man("ark","Zadania z działu nr 1 z listy najsłabszych (z arkuszy CKE lub Matemaks)",4)}
+    else if(!weekend)note="Dziś dzień bez obowiązkowych zadań. Jeśli masz siłę, zrób jedną rundę treningu.";
+    if(weekend){ark(w.arkP,"P");ark(w.arkR,"R")}}
+  else if(w.phase==="F"){head="Ostatnia prosta: bez nowych działów.";
+    if(dow===1||dow===3||dow===5){man("bledy","Zeszyt błędów: rozwiąż ponownie stare błędy",5);tr("P","auto","Trening: najsłabsze działy",8)}
+    if(weekend)ark(w.arkP,"P")}
+  else{head="Tydzień "+i+" z 22. Dział tygodnia: "+tn(w.P)+(w.R?". Rozszerzenie: "+(w.R.length>2?"powtórka działów „na 30%”":tn(w.R)):"");
+    if(w.light&&!weekend){tr("P",w.P,"Trening: "+tn(w.P),8);note="Tydzień świąteczny: wystarczy wersja minimum."}
+    else if(dow>=1&&dow<=4){tr("P",w.P,"Trening: "+tn(w.P),8);const t=items[items.length-1].target;man("ark","Zadania z działu tygodnia z arkuszy CKE w PDF lub z Matemaks.pl",Math.max(2,10-t));
+      if(dow===3&&w.R)tr("R",w.R,"Rozszerzenie, trening: "+(w.R.length>2?"powtórka działów „na 30%”":tn(w.R)),6);
+      if(dow===3&&w.R)man("arkR","Rozszerzenie: zadania z tego działu z arkuszy CKE (rozszerzenie)",4)}
+    else if(dow===5){tr("P","auto","Piątkowa powtórka: trening „najsłabsze działy”",8);man("bledy","Zeszyt błędów: rozwiąż ponownie zadania sprzed tygodnia",3)}
+    if(weekend){ark(w.arkP,"P");if(dow===6&&w.satR&&!w.arkP){tr("R",w.R,"Rozszerzenie, trening: "+tn(w.R),6);man("arkR","Rozszerzenie: zadania z działu tygodnia z arkuszy CKE",3)}}}
+  if(!items.length&&!note&&w.phase!=="X")note=weekend?"Weekend bez arkusza: odpoczywasz.":"Dziś wolne.";
+  return{head,note,items,day,dow,w};
+}
+function renderToday(){
+  const el=document.getElementById("today");if(!el)return;const now=new Date();const T=buildToday(now);
+  const tot=T.items.reduce((s,x)=>s+x.target,0),dn=T.items.reduce((s,x)=>s+Math.min(x.done,x.target),0);
+  const d=now.toLocaleDateString("pl-PL",{day:"numeric",month:"long"});
+  el.innerHTML=`<h2>Plan na dziś: ${DAYN[T.dow]}, ${d}</h2><p style="margin:4px 0 8px"><b>${esc(T.head)}</b></p>
+   ${tot?`<div class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="${tot}" aria-valuenow="${dn}"><i style="width:${Math.round(dn/tot*100)}%"></i></div><p class="small" style="margin:0 0 6px">${dn>=tot?"Plan na dziś zrobiony. Brawo!":"Zrobione: "+dn+" z "+tot+". Zostało: "+(tot-dn)+"."}</p>`:""}
+   ${T.note?`<p class="small muted">${esc(T.note)}</p>`:""}
+   <div>${T.items.map((x,k)=>{const ok=x.done>=x.target;let acts="";
+     if(x.kind==="quiz")acts=`<button class="btn" data-q="${k}" type="button">${x.done?"Jeszcze runda":"Zacznij trening"}</button>`;
+     else if(x.kind==="man")acts=`<button class="btn ghost" data-m="${k}" data-d="-1" type="button" aria-label="Odejmij">−1</button><button class="btn" data-m="${k}" data-d="1" type="button">+1 zadanie</button>`;
+     else acts=`<button class="btn" data-a="${k}" type="button">${ok?"Zrobiony":"Otwórz arkusz"}</button>`;
+     return `<div class="titem ${ok?"ok":""}"><span class="ck">${ok?"✓":""}</span><div><b>${esc(x.label)}</b><div class="small muted">${x.kind==="quiz"?"Licznik rośnie sam po skończonej rundzie w zakładce Trening.":x.kind==="man"?"Po każdym rozwiązanym i sprawdzonym zadaniu kliknij „+1 zadanie”.":"Rozwiąż na kartce, potem zaznacz odpowiedzi w zakładce Arkusze."}</div></div><div style="text-align:right"><div class="cnt">${x.kind==="ark"?(ok?"✓":"0/1"):Math.min(x.done,x.target)+"/"+x.target}</div><div class="acts">${acts}</div></div></div>`}).join("")}</div>
+   <p class="small muted" style="margin:8px 0 0">${weekSummary(now)}</p>`;
+  el.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{const x=T.items[+b.dataset.q];startQuiz({lvl:x.lvl,topics:x.topics})});
+  el.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{const x=T.items[+b.dataset.m];state.daily=state.daily||{};const dd=state.daily[T.day]=state.daily[T.day]||{};dd[x.key]=Math.max(0,(dd[x.key]||0)+(+b.dataset.d));save();renderToday()});
+  el.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{const x=T.items[+b.dataset.a];location.hash="arkusz";const sel=document.getElementById("shSel");sel.value=x.id==="manual"?"manual":x.id;renderSheet()});
+}
+function weekSummary(now){const {w}=curWeek(now);const ws=parseD(w.from);let q=0,m=0;
+  state.attempts.forEach(a=>{if(a.type==="trening"&&a.date>=ws.getTime())q+=a.items.reduce((t,i)=>t+i.max,0)});
+  Object.entries(state.daily||{}).forEach(([k,v])=>{if(parseD(k)>=ws)Object.values(v).forEach(n=>m+=n)});
+  return `W tym tygodniu (od ${ws.toLocaleDateString("pl-PL",{day:"numeric",month:"numeric"})}): ${q} zadań w treningu i ${m} zadań z arkuszy lub zeszytu błędów.`}
+
+/* ---------- TRENING ---------- */
+let quiz=null;
+function fillTopicSelect(){const lvl=document.getElementById("tLvl").value;document.getElementById("tTopic").innerHTML='<option value="auto">Najsłabsze działy (automatycznie)</option><option value="all">Mieszanka ze wszystkich</option>'+TOPICS[lvl].map(t=>`<option value="${t.id}">${esc(t.n)}</option>`).join("")}
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function startQuiz(custom){
+  if(custom&&custom.type)custom=null;
+  const lvl=custom?custom.lvl:document.getElementById("tLvl").value,sel=custom?"custom":document.getElementById("tTopic").value;
+  let pool=BANK.filter(q=>q[0][0]===lvl);
+  if(custom){pool=custom.topics==="auto"?pool.filter(q=>priorities().filter(x=>x.lvl===lvl).slice(0,4).map(x=>x.t.id).includes(q[0])):pool.filter(q=>custom.topics.includes(q[0]))}
+  else if(sel==="auto"){const weak=priorities().filter(x=>x.lvl===lvl).slice(0,4).map(x=>x.t.id);pool=pool.filter(q=>weak.includes(q[0]))}
+  else if(sel!=="all") pool=pool.filter(q=>q[0]===sel);
+  const qs=shuffle(pool).slice(0,8);
+  if(!qs.length){toast("Brak zadań w tym zakresie");return}
+  quiz={lvl,sel,qs,i:0,res:[],custom};
+  if(location.hash!=="#trening")location.hash="trening";
+  document.getElementById("trSetup").hidden=true;document.getElementById("trDone").hidden=true;document.getElementById("trRun").hidden=false;showQ();
+}
+function showQ(){
+  const q=quiz.qs[quiz.i];
+  const lang=document.getElementById("tLang").value;const T=ALLT[q[0]];
+  document.getElementById("tMeta").textContent=`Zadanie ${quiz.i+1} z ${quiz.qs.length}, dział: ${T.n} / ${T.en}`;
+  const qEl=document.getElementById("tQ");
+  if(lang==="both"){qEl.innerHTML=esc(q[1])+'<span class="en" style="font-size:16px;margin-top:6px">'+esc(q[4])+'</span>'}else qEl.textContent=lang==="en"?q[4]:q[1];
+  document.getElementById("tExpl").innerHTML="";document.getElementById("tNext").hidden=true;
+  const hb=document.getElementById("tHint");hb.hidden=false;hb.onclick=()=>{hb.hidden=true;document.getElementById("tExpl").innerHTML=`<div class="note"><b>Podpowiedź:</b> ${esc(q[7])}</div>`;quiz.hinted=true};quiz.hinted=false;
+  const oArr=lang==="en"?q[5]:q[2];const opts=shuffle(oArr.map((t,k)=>({t:(lang==="both"&&q[5][k]!==t)?t+"  /  "+q[5][k]:t,ok:k===0})));
+  const box=document.getElementById("tOpts");box.innerHTML="";
+  opts.forEach(o=>{const b=document.createElement("button");b.textContent=o.t;b.onclick=()=>{
+    box.querySelectorAll("button").forEach((x,ix)=>{x.disabled=true;if(opts[ix].ok)x.classList.add("good")});
+    if(!o.ok)b.classList.add("bad");
+    quiz.res.push({topic:q[0],ok:o.ok});
+    document.getElementById("tHint").hidden=true;
+    const okTxt=o.ok?(lang==="en"?"Correct.":"Dobrze."):(lang==="en"?"Not this time.":"Nie tym razem.");
+    document.getElementById("tExpl").innerHTML=`<div class="note ${o.ok?"":"warn"}"><b>${okTxt}</b><br><b>Na logikę:</b> ${esc(q[7])}<div class="small" style="margin-top:6px"><b>Rachunek:</b> ${esc(lang==="en"?q[6]:q[3])}${lang==="both"?'<span class="en">'+esc(q[6])+'</span>':''}</div></div>`;
+    const nb=document.getElementById("tNext");nb.hidden=false;nb.textContent=quiz.i<quiz.qs.length-1?"Dalej":"Zobacz wynik";nb.focus();
+  };box.appendChild(b)});
+}
+function nextQ(){if(quiz.i<quiz.qs.length-1){quiz.i++;showQ()}else finishQuiz()}
+function finishQuiz(){
+  const by={};quiz.res.forEach(r=>{by[r.topic]=by[r.topic]||{pts:0,max:0};by[r.topic].max++;if(r.ok)by[r.topic].pts++});
+  const items=Object.entries(by).map(([topic,v])=>({topic,pts:v.pts,max:v.max}));
+  const good=quiz.res.filter(r=>r.ok).length;
+  state.attempts.push({id:uid(),type:"trening",level:quiz.lvl,label:"Trening "+(quiz.lvl==="P"?"podstawa":"rozszerzenie"),date:Date.now(),items});
+  save();renderAll();
+  const missed=items.filter(i=>i.pts<i.max).map(i=>ALLT[i.topic]);
+  document.getElementById("trRun").hidden=true;
+  const d=document.getElementById("trDone");d.hidden=false;
+  d.innerHTML=`<h2>Wynik: ${good} z ${quiz.res.length}</h2>
+    ${missed.length?`<p>Do powtórki:</p><ul>${missed.map(t=>`<li><b>${esc(t.n)}</b> (${esc(t.en)}). ${esc(t.tip)}</li>`).join("")}</ul><p class="small muted">Błędne zadania przepisz do zeszytu błędów i rozwiąż je jeszcze raz za tydzień.</p>`:"<p>Wszystko dobrze. Teraz sprawdź ten sam dział w prawdziwym arkuszu CKE, bo tam zadania są trudniejsze i otwarte.</p>"}
+    <div class="row"><button class="btn" id="tToday">Wróć do planu na dziś</button><button class="btn ghost" id="tAgain">Jeszcze raz</button><button class="btn ghost" id="tBack">Zmień zakres</button></div>`;
+  const cq=quiz.custom;document.getElementById("tAgain").onclick=()=>startQuiz(cq);
+  document.getElementById("tToday").onclick=()=>{d.hidden=true;document.getElementById("trSetup").hidden=false;location.hash="pulpit"};
+  document.getElementById("tBack").onclick=()=>{d.hidden=true;document.getElementById("trSetup").hidden=false};
+}
+
+/* ---------- KOPIA ZAPASOWA ---------- */
+function backupSave(){try{const blob=new Blob([JSON.stringify(state)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="matura-kopia-"+ds(new Date())+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast("Kopia pobrana")}catch(e){toast("Nie udało się pobrać kopii")}}
+function backupLoad(f){const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!x||!Array.isArray(x.attempts))throw 0;state=x;save();renderAll();fillSheetSelect();toast("Wczytano kopię: "+x.attempts.length+" wpisów")}catch(e){toast("To nie jest plik kopii z tej aplikacji")}};r.readAsText(f)}
+/* ---------- NAWIGACJA ---------- */
+const VIEWS=["pulpit","dzialy","arkusz","trening","historia"];
+function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:"pulpit";
+  VIEWS.forEach(x=>document.getElementById("v-"+x).classList.toggle("on",x===v));
+  document.querySelectorAll("nav a").forEach(a=>{if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+}
+window.addEventListener("hashchange",route);
+
+/* ---------- START ---------- */
+(function init(){
+  const yS=document.getElementById("aYear");for(let y=2026;y>=2015;y--)yS.insertAdjacentHTML("beforeend",`<option>${y}</option>`);
+  document.getElementById("aLvl").onchange=e=>{document.getElementById("aN").value=e.target.value==="P"?30:13;genRows()};
+  document.getElementById("aGen").addEventListener("click",function(){genRows();toast("Gotowe: lista "+document.querySelectorAll("#aRows .trow").length+" zadań");var r=document.getElementById("aRows");if(r.scrollIntoView)r.scrollIntoView({behavior:"smooth",block:"start"})});
+  document.getElementById("aN").addEventListener("change",genRows);
+  document.getElementById("aRows").addEventListener("change",function(e){var r=e.target.closest(".trow");if(r)r.classList.toggle("done",!!r.querySelector("select").value);updSum()});
+  document.getElementById("aRows").addEventListener("input",updSum);
+  document.getElementById("aSave").onclick=saveSheet;
+  document.getElementById("tLvl").onchange=fillTopicSelect;
+  document.getElementById("tStart").onclick=startQuiz;
+  document.getElementById("tNext").onclick=nextQ;
+  document.getElementById("bkSave").onclick=backupSave;
+  document.getElementById("bkLoadBtn").onclick=()=>document.getElementById("bkLoad").click();
+  document.getElementById("bkLoad").onchange=e=>{if(e.target.files[0])backupLoad(e.target.files[0]);e.target.value=""};
+  document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{lvlView=b.dataset.lvl;document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderTopics()});
+  fillTopicSelect();genRows();loadLocal();setSaveInfo();renderAll();fillSheetSelect();document.getElementById("shSel").addEventListener("change",renderSheet);route();
+})();
+</script>
+</body>
+</html>
